@@ -7,7 +7,7 @@
 ![platform: Linux](https://img.shields.io/badge/platform-Linux-0f6f68?labelColor=15181c&color=0f6f68)
 [![licence: GPL-3.0-or-later](https://img.shields.io/badge/licence-GPL--3.0--or--later-0f6f68?labelColor=15181c&color=0f6f68)](https://github.com/amolvenkataraman/gadgetry/blob/main/LICENSE)
 
-[What it does](#what-it-does) · [Screenshots](#screenshots) · [Install](#install) · [Safety](#safe-by-default) · [Gadgetbridge](#gadgetbridge) · [Intended use](#intended-use)
+[What it does](#what-it-does) · [Screenshots](#screenshots) · [Install](#install) · [Safety](#safe-by-default) · [Gadgetbridge](#gadgetbridge) · [Help test](#help-test-it) · [Intended use](#intended-use)
 
 </div>
 
@@ -129,6 +129,21 @@ PC or Mac yet**. Treat them as untested. The [guide](docs/GUIDE.md#platforms) ha
 
 Only device families tested on real hardware are supported. iPhones, smartwatches and VR headsets are
 deliberately out of scope.
+
+## Help test it
+
+Gadgetry has only been tested on the devices I own, so reports from other hardware are the most useful thing you
+can send. I recommend trying it in **Preview mode** first, where nothing on the device changes. Then
+[open an issue](https://github.com/amolvenkataraman/gadgetry/issues/new/choose) with what you found:
+
+- **A test report:** your device and OS, what worked and what didn't. "It worked on a Pixel 8 with Android 16" is
+  useful too.
+- **A bug:** what you did, what you expected, what happened, and the job log. Copy it from the log panel, or
+  re-run the command with `-n` in the CLI.
+
+The checklist in [Not verified on real hardware](docs/GUIDE.md#not-verified-on-real-hardware) lists what most
+needs checking: Windows and macOS, other phone brands, GoPro models and card readers. Please remove anything
+personal from logs before posting, such as serial numbers, phone numbers or file names.
 
 ## More
 

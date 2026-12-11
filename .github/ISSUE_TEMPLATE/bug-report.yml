@@ -1,0 +1,38 @@
+name: Bug report
+description: Something went wrong.
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Please remove anything personal (serial numbers, phone numbers, file names) from logs before posting.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you did, what you expected, and what happened instead.
+    validations:
+      required: true
+  - type: input
+    id: device
+    attributes:
+      label: Device
+      description: Make, model and OS version of the phone, camera, GoPro or card involved.
+  - type: input
+    id: computer
+    attributes:
+      label: Computer
+      description: OS and version, Gadgetry version (`gadgetry --version`), and how you run it.
+    validations:
+      required: true
+  - type: dropdown
+    id: mode
+    attributes:
+      label: Mode
+      options: ["Preview", "Live", "CLI with -n", "CLI"]
+  - type: textarea
+    id: log
+    attributes:
+      label: Job log or command output
+      description: From the app's log panel, or the CLI output.
+      render: text

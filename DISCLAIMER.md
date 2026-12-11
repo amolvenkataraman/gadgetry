@@ -14,7 +14,9 @@ automated tests, which run against fake versions of each device, and I've used G
 and SD cards on Linux. Other phone models, cameras, card readers, and Windows or macOS may behave differently.
 How deeply each device and feature has been tested, and what still needs checking on real hardware, is listed in
 [docs/GUIDE.md](docs/GUIDE.md#platforms) (Platforms) and in
-[Not verified on real hardware](docs/GUIDE.md#not-verified-on-real-hardware).
+[Not verified on real hardware](docs/GUIDE.md#not-verified-on-real-hardware). If you try it on other hardware,
+please share your results, and any bugs you find, as an
+[issue](https://github.com/amolvenkataraman/gadgetry/issues/new/choose).
 
 Before you use a feature that changes a device, look at what it will do. Use Preview mode, and review the code if
 you can. Such features include removing or disabling apps, pushing settings, formatting or restoring cards,

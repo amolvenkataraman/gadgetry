@@ -1,0 +1,36 @@
+name: Test report
+description: Tried Gadgetry on your hardware? Tell us what worked and what didn't.
+title: "Test report: "
+labels: ["test report"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for testing! Reports that say "it worked" help too. Please remove anything personal (serial numbers, phone numbers, file names) before posting.
+  - type: input
+    id: device
+    attributes:
+      label: Device
+      description: Make, model and OS version, e.g. "Pixel 8, Android 16", "GoPro HERO11 Black, firmware 2.30", "SanDisk 128 GB SDXC in a USB reader".
+    validations:
+      required: true
+  - type: input
+    id: computer
+    attributes:
+      label: Computer
+      description: OS and version, and how you run Gadgetry (from source, .deb, Flatpak, Windows or macOS build).
+    validations:
+      required: true
+  - type: textarea
+    id: worked
+    attributes:
+      label: What worked
+  - type: textarea
+    id: failed
+    attributes:
+      label: What didn't work, or looked wrong
+  - type: textarea
+    id: log
+    attributes:
+      label: Job log or command output (optional)
+      render: text
