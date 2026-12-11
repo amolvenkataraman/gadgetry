@@ -54,22 +54,30 @@ The screenshots use fake devices from the test suite, so the phone, card and cam
 
 ## Install
 
-Gadgetry runs from a checkout, needs no build step and has no Python dependencies beyond PyGObject.
+**Debian, Ubuntu, Linux Mint, Pop!_OS and other Debian-based distributions:** download the `.deb` from the
+[latest release](https://github.com/amolvenkataraman/gadgetry/releases/latest) and install it with apt. Apt
+installs the tools each device needs (adb, gvfs, UDisks2, ExifTool, FFmpeg and so on) along with it.
 
 ```sh
-# Debian / Ubuntu / Pop!_OS: the app, plus the tools for each kind of device
-sudo apt install python3-gi gir1.2-gtk-3.0 adb gvfs-backends udisks2
-# optional: mirroring, camera settings, capture dates, GoPro merges, exFAT, WhatsApp decryption
-sudo apt install scrcpy gphoto2 libimage-exiftool-perl ffmpeg exfatprogs python3-cryptography
+sudo apt install ./gadgetry_0.1.0_all.deb
+gadgetry gui            # or open Gadgetry from your app menu
+gadgetry --help         # the command line
+```
 
+To uninstall it, run `sudo apt remove gadgetry`. Your data in `~/.local/share/gadgetry` stays.
+
+**Any other Linux distribution, from source:** Gadgetry needs no build step. You need Python 3.10+, GTK 3 and
+PyGObject, plus `adb`, `gvfs`, `udisks2` and, optionally, `scrcpy`, `gphoto2`, `exiftool`, `ffmpeg` and
+`exfatprogs` from your distribution.
+
+```sh
 git clone https://github.com/amolvenkataraman/gadgetry && cd gadgetry
 python3 -m gadgetry gui                # the desktop app
 python3 -m gadgetry install-desktop    # optional: add it to your app menu
 ```
 
-You can also build a `.deb` with `make deb`, which gives you a `gadgetry` command, or install into a venv made
-with `--system-site-packages` using `pip install .`. Flatpak, Windows and macOS packaging are described in
-[`packaging/`](packaging/README.md).
+Flatpak, Windows and macOS builds aren't published yet. [`packaging/`](packaging/README.md) explains how to
+build them yourself; they're untested.
 
 **Phones** need USB debugging turned on, with the "Allow USB debugging" prompt accepted once. **GoPros** need
 *Preferences > Connections > USB Connection* set to **GoPro Connect**, or you can join the camera's Wi-Fi.

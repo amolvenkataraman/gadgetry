@@ -108,8 +108,8 @@
   <content_rating type="oars-1.1"/>
 
   <releases>
-    <!-- Keep in sync with gadgetry/__init__.py __version__. TODO: set the real release date when tagging. -->
-    <release version="0.1.0" date="2026-12-05" type="development">
+    <!-- Keep in sync with gadgetry/__init__.py __version__; the date is the day the version is tagged. -->
+    <release version="0.1.0" date="2026-12-10" type="development">
       <description>
         <p>First packaged version: desktop app and CLI for Android phones (apps, debloat, APK library, settings profiles, backup, tools), cameras, GoPros and SD cards (imports, clocks, GoPro settings, card checks and formatting).</p>
       </description>
