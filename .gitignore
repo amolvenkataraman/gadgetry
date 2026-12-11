@@ -1,0 +1,24 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# build output (make deb, pip/setuptools, PyInstaller, Inno Setup, flatpak-builder)
+packaging/dist/
+build/
+dist/
+packaging/windows/Output/
+packaging/flatpak/build-dir/
+packaging/flatpak/.flatpak-builder/
+.flatpak-builder/
+
+# personal debloat profiles belong in the data folder (~/.local/share/gadgetry/profiles/), not in the repo
+gadgetry/profiles/my-*.json
+
+# editors
+*~
+*.swp
+.idea/
+.vscode/

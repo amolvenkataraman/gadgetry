@@ -1,0 +1,5 @@
+List of devices attached
+R5CT00FAKE             device usb:1-4 product:b0quew model:SM_S908U device:b0q transport_id:3
+192.168.1.50:5555      device product:b0quew model:SM_S908U device:b0q transport_id:4
+0123ABCDEF             unauthorized usb:1-3 transport_id:5
+

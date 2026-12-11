@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Gadgetry symbolic icon: a phone, an SD card and a camera lens as filled paths in one colour, so GTK can recolour
+     it. 16x16 grid. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16">
+  <!-- phone outline (left) -->
+  <path fill="#2e3436" fill-rule="evenodd"
+        d="M2.5 0.5 H5.5 A1.5 1.5 0 0 1 7 2 V13 A1.5 1.5 0 0 1 5.5 14.5 H2.5 A1.5 1.5 0 0 1 1 13 V2 A1.5 1.5 0 0 1 2.5 0.5 Z
+           M2.25 2.25 V11.5 H5.75 V2.25 Z"/>
+  <!-- SD card (top right): notched corner, three contacts cut out -->
+  <path fill="#2e3436" fill-rule="evenodd"
+        d="M9.5 0.5 H13.25 L15 2.25 V6.5 A1 1 0 0 1 14 7.5 H9.5 A1 1 0 0 1 8.5 6.5 V1.5 A1 1 0 0 1 9.5 0.5 Z
+           M9.75 1.75 V3.5 H10.5 V1.75 Z M11.25 1.75 V3.5 H12 V1.75 Z M12.75 1.75 V3.5 H13.5 V2.4 L12.85 1.75 Z"/>
+  <!-- camera lens ring (bottom right) -->
+  <path fill="#2e3436" fill-rule="evenodd"
+        d="M12 8.25 A3.75 3.75 0 1 1 11.99 8.25 Z M12 10.25 A1.75 1.75 0 1 0 12.01 10.25 Z"/>
+</svg>

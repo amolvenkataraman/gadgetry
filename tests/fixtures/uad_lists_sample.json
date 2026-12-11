@@ -1,0 +1,45 @@
+{
+ "com.samsung.android.bixby.agent": {
+  "list": "Oem", "description": "Made-up test entry: voice assistant.\nSafe to turn off in this fixture.",
+  "dependencies": [], "neededBy": [], "labels": [], "removal": "Recommended"
+ },
+ "com.samsung.android.game.gos": {
+  "list": "Oem", "description": "Made-up test entry: game tuning service.",
+  "dependencies": [], "neededBy": ["com.samsung.android.game.gamehome"], "labels": [], "removal": "Advanced"
+ },
+ "com.samsung.android.messaging": {
+  "list": "Oem", "description": "Made-up test entry: messages.",
+  "dependencies": [], "neededBy": [], "labels": [], "removal": "Unsafe"
+ },
+ "com.example.brandx.weather": {
+  "list": "Oem", "description": "Made-up test entry: weather widget, labelled with its brand.",
+  "dependencies": ["com.example.brandx.location"], "neededBy": [], "labels": ["Xiaomi"], "removal": "Expert"
+ },
+ "com.microsoft.skydrive": {
+  "list": "Misc", "description": "Made-up test entry: cloud storage app.",
+  "dependencies": [], "neededBy": [], "labels": [], "removal": "Recommended"
+ },
+ "com.android.systemui": {
+  "list": "Aosp", "description": "Made-up test entry that wrongly says this can go.",
+  "dependencies": [], "neededBy": [], "labels": [], "removal": "Recommended"
+ },
+ "com.google.android.gms": {
+  "list": "Google", "description": "Made-up test entry.",
+  "dependencies": [], "neededBy": [], "labels": [], "removal": "Expert"
+ },
+ "com.example.google.extra": {
+  "list": "Google", "description": "Made-up test entry: an extra Google app.",
+  "dependencies": [], "neededBy": [], "labels": [], "removal": "Advanced"
+ },
+ "com.example.carrier.mms": {
+  "list": "Carrier", "description": "Made-up test entry: carrier MMS helper.",
+  "dependencies": [], "neededBy": [], "labels": [], "removal": "Advanced"
+ },
+ "com.example.pending.thing": {
+  "list": "Pending", "description": "", "dependencies": [], "neededBy": [], "labels": [], "removal": "Recommended"
+ },
+ "not a package!": {
+  "list": "Misc", "description": "invalid name, skipped", "dependencies": [], "neededBy": [], "labels": [],
+  "removal": "Recommended"
+ }
+}

@@ -1,0 +1,52 @@
+# Packaging metadata for `pip install .` / building a wheel. Gadgetry itself needs nothing from PyPI: it uses the
+# standard library plus PyGObject + GTK 3, which come from the system (Debian/Ubuntu: python3-gi gir1.2-gtk-3.0;
+# Fedora: python3-gobject gtk3; MSYS2/Homebrew: see packaging/BUILDING.md). PyGObject is deliberately not listed as
+# a dependency: pip would try to compile it, and the system's copy is the one that matches the system's GTK.
+# Install into a venv made with `--system-site-packages` so it sees the system's `gi`.
+# Other routes (.deb, Flatpak, Windows/macOS builds) don't use this file; see packaging/README.md.
+
+[build-system]
+requires = ["setuptools>=77"]          # SPDX `license` string + `license-files` (PEP 639)
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "gadgetry"
+dynamic = ["version"]
+description = "Manage Android phones (adb), cameras (PTP/MTP), GoPros and SD cards: GTK 3 desktop app and CLI"
+readme = "README.md"
+license = "GPL-3.0-or-later"
+license-files = ["LICENSE"]
+requires-python = ">=3.10"
+dependencies = []                      # stdlib only; PyGObject (gi) + GTK 3 from the system, see above
+keywords = ["android", "adb", "debloat", "backup", "camera", "ptp", "mtp", "gopro", "sd card", "gtk"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Environment :: X11 Applications :: GTK",
+    "Environment :: Console",
+    "Intended Audience :: End Users/Desktop",
+    "Operating System :: POSIX :: Linux",
+    "Programming Language :: Python :: 3",
+    "Topic :: System :: Hardware",
+    "Topic :: Multimedia :: Graphics :: Capture :: Digital Camera",
+]
+
+[project.optional-dependencies]
+whatsapp = ["cryptography"]            # only for decrypting WhatsApp backups (android/wa_decrypt.py)
+
+[project.scripts]
+gadgetry = "gadgetry.cli:main"
+
+[tool.setuptools]
+include-package-data = false
+
+[tool.setuptools.dynamic]
+version = { attr = "gadgetry.__version__" }
+
+[tool.setuptools.packages.find]
+include = ["gadgetry", "gadgetry.*"]
+
+[tool.setuptools.package-data]
+gadgetry = ["profiles/*.json", "ui/*.css"]
+
+[tool.setuptools.exclude-package-data]
+gadgetry = ["profiles/my-*.json"]      # personal debloat profiles are never shipped (same rule as build-deb.sh)

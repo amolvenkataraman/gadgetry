@@ -1,0 +1,37 @@
+# Gadgetry's background service as a systemd *user* unit: runs your automations (gadgetry rules list) whenever a
+# phone, card or GoPro is plugged in. Headless: no tray icon; status goes to the journal, to
+# ~/.local/share/gadgetry/autorun-state.json and to the indicator hook (an LED on a single-board computer).
+#
+# Not enabled by anything. To use it:
+#   mkdir -p ~/.config/systemd/user
+#   cp gadgetry-daemon.service ~/.config/systemd/user/     (the .deb puts it in /usr/lib/systemd/user/)
+#   systemctl --user daemon-reload
+#   systemctl --user enable --now gadgetry-daemon
+#   journalctl --user -u gadgetry-daemon -f                 (what it's doing)
+#
+# On a single-board computer with no one logged in, also run once:  sudo loginctl enable-linger $USER
+# (keeps your user services running from boot). See packaging/sbc/README.md.
+#
+# Running from a checkout instead of the .deb: change ExecStart to
+#   ExecStart=/usr/bin/python3 /path/to/checkout/gadgetry daemon --headless
+# (/path/to/checkout is the cloned repository; running its gadgetry/ package folder works like `python3 -m gadgetry`.)
+
+[Unit]
+Description=Gadgetry automations (runs tasks when a device is plugged in)
+Documentation=file:///usr/share/doc/gadgetry/README.md
+After=default.target
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/gadgetry daemon --headless
+Restart=on-failure
+RestartSec=10
+# The service mostly waits; imports are disk and USB bound. Stay out of the way of interactive use.
+Nice=10
+IOSchedulingClass=best-effort
+IOSchedulingPriority=7
+# Plain stdout/stderr lines into the journal, not block-buffered
+Environment=PYTHONUNBUFFERED=1
+
+[Install]
+WantedBy=default.target

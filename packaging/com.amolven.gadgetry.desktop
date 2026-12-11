@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Name=Gadgetry
+GenericName=Device Manager
+Comment=Manage Android phones, cameras, GoPros and SD cards: apps, backups, photo and video imports, card checks
+Exec=gadgetry gui
+Icon=com.amolven.gadgetry
+Terminal=false
+Categories=Utility;Graphics;Photography;
+Keywords=android;adb;phone;debloat;apk;backup;scrcpy;camera;ptp;mtp;gopro;sd card;usb drive;format;import;photos;videos;
+StartupNotify=true
+StartupWMClass=gadgetry

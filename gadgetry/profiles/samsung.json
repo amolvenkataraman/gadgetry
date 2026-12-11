@@ -1,0 +1,379 @@
+{
+ "id": "samsung",
+ "name": "Samsung One UI (conservative)",
+ "vendor": "samsung",
+ "description": "Bixby, telemetry, games, AR and partner bloat on Samsung phones. Safe rows are pre-ticked; caution rows are features some people use; risky rows need an explicit opt-in.",
+ "packages": [
+  {
+   "package": "com.samsung.android.bixby.agent",
+   "label": "Bixby Voice",
+   "action": "uninstall",
+   "risk": "safe",
+   "note": "Bixby assistant; side key can be remapped to power menu first"
+  },
+  {
+   "package": "com.samsung.android.bixby.wakeup",
+   "label": "Bixby wake-up",
+   "action": "uninstall",
+   "risk": "safe",
+   "note": "'Hi Bixby' hotword"
+  },
+  {
+   "package": "com.samsung.android.bixbyvision.framework",
+   "label": "Bixby Vision framework",
+   "action": "uninstall",
+   "risk": "caution",
+   "note": "camera Bixby Vision; some camera modes reference it"
+  },
+  {
+   "package": "com.samsung.android.visionintelligence",
+   "label": "Bixby Vision",
+   "action": "uninstall",
+   "risk": "safe",
+   "note": "Bixby Vision app"
+  },
+  {
+   "package": "com.samsung.systemui.bixby2",
+   "label": "Bixby SystemUI hooks",
+   "action": "uninstall",
+   "risk": "safe",
+   "note": "Bixby routines in quick panel"
+  },
+  {
+   "package": "com.samsung.android.app.spage",
+   "label": "Samsung Free / Daily",
+   "action": "uninstall",
+   "risk": "safe",
+   "note": "left home-screen feed"
+  },
+  {
+   "package": "com.samsung.android.intellivoiceservice",
+   "label": "Intelligent voice service",
+   "action": "uninstall",
+   "risk": "safe",
+   "note": "Bixby voice backend"
+  },
+  {
+   "package": "com.samsung.android.callassistant",
+   "label": "Bixby text call",
+   "action": "uninstall",
+   "risk": "safe",
+   "note": "Call assist / text call"
+  },
+  {
+   "package": "com.samsung.android.app.tips",
+   "label": "Tips",
+   "action": "uninstall",
+   "risk": "safe",
+   "note": "tips notifications"
+  },
+  {
+   "package": "com.samsung.android.voc",
+   "label": "Samsung Members",
+   "action": "uninstall",
+   "risk": "safe",
+   "note": "feedback and community app"
+  },
+  {
+   "package": "com.samsung.android.game.gamehome",
+   "label": "Game Launcher",
+   "action": "uninstall",
+   "risk": "safe",
+   "note": "game library"
+  },
+  {
+   "package": "com.samsung.android.game.gametools",
+   "label": "Game Booster tools",
+   "action": "uninstall",
+   "risk": "safe",
+   "note": "in-game overlay"
+  },
+  {
+   "package": "com.samsung.android.game.gos",
+   "label": "Game Optimizing Service",
+   "action": "uninstall",
+   "risk": "caution",
+   "note": "throttles games; some games stutter or Game Booster settings disappear"
+  },
+  {
+   "package": "com.samsung.android.kidsinstaller",
+   "label": "Samsung Kids installer",
+   "action": "uninstall",
+   "risk": "safe",
+   "note": "Samsung Kids"
+  },
+  {
+   "package": "com.samsung.android.app.parentalcare",
+   "label": "Parental controls",
+   "action": "uninstall",
+   "risk": "safe",
+   "note": "Samsung parental controls"
+  },
+  {
+   "package": "com.samsung.android.ardrawing",
+   "label": "AR Doodle",
+   "action": "uninstall",
+   "risk": "safe",
+   "note": "camera AR doodle"
+  },
+  {
+   "package": "com.samsung.android.aremoji",
+   "label": "AR Emoji",
+   "action": "uninstall",
+   "risk": "safe",
+   "note": "AR Emoji camera"
+  },
+  {
+   "package": "com.samsung.android.aremojieditor",
+   "label": "AR Emoji editor",
+   "action": "uninstall",
+   "risk": "safe",
+   "note": "AR Emoji editor"
+  },
+  {
+   "package": "com.samsung.android.arzone",
+   "label": "AR Zone",
+   "action": "uninstall",
+   "risk": "safe",
+   "note": "AR Zone launcher"
+  },
+  {
+   "package": "com.samsung.android.stickercenter",
+   "label": "Sticker center",
+   "action": "uninstall",
+   "risk": "caution",
+   "note": "stickers in Samsung keyboard/camera"
+  },
+  {
+   "package": "com.samsung.android.app.watchmanagerstub",
+   "label": "Galaxy Wearable stub",
+   "action": "uninstall",
+   "risk": "safe",
+   "note": "installs Galaxy Wearable on demand"
+  },
+  {
+   "package": "com.samsung.android.mdx",
+   "label": "Link to Windows service",
+   "action": "uninstall",
+   "risk": "safe",
+   "note": "Phone Link companion"
+  },
+  {
+   "package": "com.microsoft.appmanager",
+   "label": "Link to Windows",
+   "action": "uninstall",
+   "risk": "safe",
+   "note": "Microsoft Phone Link"
+  },
+  {
+   "package": "com.microsoft.skydrive",
+   "label": "OneDrive",
+   "action": "uninstall",
+   "risk": "caution",
+   "note": "preinstalled OneDrive; keep if you use it (Gallery sync)"
+  },
+  {
+   "package": "com.facebook.appmanager",
+   "label": "Facebook App Manager",
+   "action": "uninstall",
+   "risk": "safe",
+   "note": "preinstalled Facebook updater"
+  },
+  {
+   "package": "com.facebook.services",
+   "label": "Facebook Services",
+   "action": "uninstall",
+   "risk": "safe",
+   "note": "preinstalled Facebook services"
+  },
+  {
+   "package": "com.facebook.system",
+   "label": "Facebook App Installer",
+   "action": "uninstall",
+   "risk": "safe",
+   "note": "preinstalled Facebook installer"
+  },
+  {
+   "package": "com.sec.android.diagmonagent",
+   "label": "Diagnostic monitor agent",
+   "action": "uninstall",
+   "risk": "safe",
+   "note": "Samsung diagnostics upload"
+  },
+  {
+   "package": "com.samsung.android.dqagent",
+   "label": "Device quality agent",
+   "action": "uninstall",
+   "risk": "safe",
+   "note": "Samsung telemetry"
+  },
+  {
+   "package": "com.samsung.android.rubin.app",
+   "label": "Customization Service",
+   "action": "uninstall",
+   "risk": "safe",
+   "note": "Samsung usage profiling"
+  },
+  {
+   "package": "com.samsung.android.knox.analytics.uploader",
+   "label": "Knox analytics uploader",
+   "action": "uninstall",
+   "risk": "safe",
+   "note": "Knox telemetry upload"
+  },
+  {
+   "package": "com.sec.imslogger",
+   "label": "IMS logger",
+   "action": "uninstall",
+   "risk": "safe",
+   "note": "IMS diagnostic logging"
+  },
+  {
+   "package": "com.samsung.android.networkdiagnostic",
+   "label": "Network diagnostic",
+   "action": "uninstall",
+   "risk": "safe",
+   "note": "network diagnostics upload"
+  },
+  {
+   "package": "com.samsung.android.da.daagent",
+   "label": "Dual Messenger",
+   "action": "uninstall",
+   "risk": "caution",
+   "note": "needed for Dual Messenger (second WhatsApp etc.)"
+  },
+  {
+   "package": "com.samsung.android.samsungpass",
+   "label": "Samsung Pass",
+   "action": "uninstall",
+   "risk": "caution",
+   "note": "biometric password manager; you lose saved Samsung Pass logins"
+  },
+  {
+   "package": "com.samsung.android.samsungpassautofill",
+   "label": "Samsung Pass autofill",
+   "action": "uninstall",
+   "risk": "caution",
+   "note": "autofill for Samsung Pass"
+  },
+  {
+   "package": "com.samsung.android.spay",
+   "label": "Samsung Wallet",
+   "action": "uninstall",
+   "risk": "caution",
+   "note": "payments/boarding passes; keep if you pay with the phone"
+  },
+  {
+   "package": "com.samsung.android.spayfw",
+   "label": "Samsung Wallet framework",
+   "action": "uninstall",
+   "risk": "caution",
+   "note": "goes with Samsung Wallet"
+  },
+  {
+   "package": "com.sec.android.app.sbrowser",
+   "label": "Samsung Internet",
+   "action": "uninstall",
+   "risk": "caution",
+   "note": "keep if it's your browser"
+  },
+  {
+   "package": "com.samsung.android.app.routines",
+   "label": "Modes and Routines",
+   "action": "uninstall",
+   "risk": "caution",
+   "note": "Bixby Routines / sleep and driving modes"
+  },
+  {
+   "package": "com.samsung.android.service.peoplestripe",
+   "label": "People edge",
+   "action": "uninstall",
+   "risk": "safe",
+   "note": "edge panel contacts"
+  },
+  {
+   "package": "com.samsung.android.forest",
+   "label": "Digital Wellbeing (Samsung)",
+   "action": "uninstall",
+   "risk": "caution",
+   "note": "screen-time stats and bedtime mode"
+  },
+  {
+   "package": "com.samsung.android.smartswitchassistant",
+   "label": "Smart Switch agent",
+   "action": "uninstall",
+   "risk": "safe",
+   "note": "migration helper"
+  },
+  {
+   "package": "com.sec.android.easyMover",
+   "label": "Smart Switch",
+   "action": "uninstall",
+   "risk": "caution",
+   "note": "needed to migrate to/from another phone"
+  },
+  {
+   "package": "com.samsung.android.easysetup",
+   "label": "Quick connect / easy setup",
+   "action": "uninstall",
+   "risk": "caution",
+   "note": "pairing popups for Galaxy Buds/watches"
+  },
+  {
+   "package": "com.samsung.accessory.budsunitemgr",
+   "label": "Buds unite manager",
+   "action": "uninstall",
+   "risk": "caution",
+   "note": "keep if you use Galaxy Buds"
+  },
+  {
+   "package": "com.samsung.android.oneconnect",
+   "label": "SmartThings",
+   "action": "uninstall",
+   "risk": "caution",
+   "note": "keep if you use SmartThings or Quick Share to TV"
+  },
+  {
+   "package": "com.samsung.android.scloud",
+   "label": "Samsung Cloud",
+   "action": "uninstall",
+   "risk": "caution",
+   "note": "Samsung backup/sync of settings, notes, calendar"
+  },
+  {
+   "package": "com.samsung.android.messaging",
+   "label": "Samsung Messages",
+   "action": "uninstall",
+   "risk": "risky",
+   "note": "only if another SMS app is default (protected anyway while it is the SMS app)"
+  },
+  {
+   "package": "com.sec.android.app.samsungapps",
+   "label": "Galaxy Store",
+   "action": "uninstall",
+   "risk": "risky",
+   "note": "updates Samsung apps (camera, gallery, keyboard features)"
+  },
+  {
+   "package": "com.samsung.android.mobileservice",
+   "label": "Samsung Experience Service",
+   "action": "uninstall",
+   "risk": "risky",
+   "note": "Samsung account features, Together, shared albums"
+  },
+  {
+   "package": "com.samsung.android.lool",
+   "label": "Device care",
+   "action": "uninstall",
+   "risk": "risky",
+   "note": "battery/storage care; removing breaks battery settings pages"
+  },
+  {
+   "package": "com.samsung.android.authfw",
+   "label": "Authentication framework",
+   "action": "uninstall",
+   "risk": "risky",
+   "note": "biometric auth for Samsung Pass/Wallet"
+  }
+ ]
+}

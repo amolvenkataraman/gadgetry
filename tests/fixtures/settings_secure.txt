@@ -1,0 +1,4 @@
+default_input_method=com.samsung.android.honeyboard/.service.HoneyBoardService
+enabled_accessibility_services=com.example.a11y/.Svc
+enabled_notification_listeners=com.google.android.apps.messaging/.Listener:com.example.spy/.Spy
+bluetooth_address=AA:BB:CC:DD:EE:FF

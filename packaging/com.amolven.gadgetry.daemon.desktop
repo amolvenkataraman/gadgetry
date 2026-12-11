@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Name=Gadgetry automations
+GenericName=Device automations
+Comment=Runs your automations when a phone, card or GoPro is plugged in, with a tray icon
+Exec=gadgetry daemon
+Icon=com.amolven.gadgetry
+Terminal=false
+NoDisplay=true
+Categories=Utility;
+X-GNOME-Autostart-enabled=true
+X-GNOME-Autostart-Delay=10

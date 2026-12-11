@@ -1,0 +1,118 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- AppStream metadata for Gadgetry. Spec: https://www.freedesktop.org/software/appstream/docs/
+     Check with appstreamcli (validate, no-net option); see packaging/README.md for the exact commands.
+     Flathub also lints it with flatpak-builder-lint (appstream mode).
+-->
+<component type="desktop-application">
+  <id>com.amolven.gadgetry</id>
+
+  <!-- Licence of THIS metadata file. CC0 is what Flathub expects; it does not decide the app's licence. -->
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>GPL-3.0-or-later</project_license>
+
+  <name>Gadgetry</name>
+  <summary>Manage Android phones, cameras, GoPros and SD cards</summary>
+
+  <developer id="com.amolven">
+    <name>Amol Venkataraman</name>
+  </developer>
+
+  <description>
+    <p>
+      Gadgetry manages the gadgets you plug into your computer. Android phones over ADB: apps, debloating,
+      an APK library, settings profiles, backups, screenshots, screen recording, mirroring, logcat and files,
+      with no app on the phone and no root. Cameras over USB (PTP/MTP), GoPros over the Open GoPro API, and
+      SD cards and USB drives: import photos and videos, check and format cards.
+    </p>
+    <p>Safe by default:</p>
+    <ul>
+      <li>Every change supports a dry run that shows exactly what would happen and changes nothing</li>
+      <li>Every real change is recorded in a per-device history, with undo where it is possible</li>
+      <li>Core phone packages are protected unless you explicitly override that</li>
+      <li>The computer's own system disk is never offered; formatting or restoring a card needs its serial typed in</li>
+      <li>Files are only deleted from a camera or card after their copy was verified, and only when asked</li>
+      <li>No network service: the app opens no ports</li>
+    </ul>
+    <p>Features:</p>
+    <ul>
+      <li>List every package, including ones removed for the current user, and uninstall, restore, disable, enable or clear them in bulk</li>
+      <li>Debloat with curated profiles that mark each package as safe, caution or risky, with a preview before anything happens</li>
+      <li>Install or update a folder of .apk, .apks, .xapk and split APKs in one go</li>
+      <li>Snapshot, compare and re-apply Android settings</li>
+      <li>Import photos and videos from cameras, GoPros, phones in file-transfer mode and SD cards into a dated library, verified and without duplicates</li>
+      <li>Set camera and GoPro clocks, and snapshot, compare and apply GoPro settings</li>
+      <li>Mount, eject, check and format SD cards and USB drives, back them up as images, and test for fake capacity</li>
+      <li>Screenshots, screen recording, scrcpy mirroring, logcat, a file browser and reboot options</li>
+    </ul>
+  </description>
+
+  <launchable type="desktop-id">com.amolven.gadgetry.desktop</launchable>
+  <icon type="stock">com.amolven.gadgetry</icon>
+
+  <url type="homepage">https://github.com/amolvenkataraman/gadgetry</url>
+  <url type="bugtracker">https://github.com/amolvenkataraman/gadgetry/issues</url>
+
+  <categories>
+    <category>Utility</category>
+    <category>Graphics</category>
+    <category>Photography</category>
+  </categories>
+
+  <keywords>
+    <keyword>android</keyword>
+    <keyword>adb</keyword>
+    <keyword>phone</keyword>
+    <keyword>debloat</keyword>
+    <keyword>apk</keyword>
+    <keyword>backup</keyword>
+    <keyword>camera</keyword>
+    <keyword>GoPro</keyword>
+    <keyword>SD card</keyword>
+    <keyword>photo import</keyword>
+  </keywords>
+
+  <provides>
+    <binary>gadgetry</binary>
+  </provides>
+
+  <recommends>
+    <control>pointing</control>
+    <control>keyboard</control>
+    <display_length compare="ge">768</display_length>
+  </recommends>
+
+  <branding>
+    <color type="primary" scheme_preference="light">#99c1f1</color>
+    <color type="primary" scheme_preference="dark">#1a5fb4</color>
+  </branding>
+
+  <screenshots>
+    <screenshot type="default">
+      <image>https://raw.githubusercontent.com/amolvenkataraman/gadgetry/main/docs/screenshots/phone-overview-light.png</image>
+      <caption>A phone's overview with a health check</caption>
+    </screenshot>
+    <screenshot>
+      <image>https://raw.githubusercontent.com/amolvenkataraman/gadgetry/main/docs/screenshots/phone-debloat-light.png</image>
+      <caption>Debloating from a curated profile, as one undoable batch</caption>
+    </screenshot>
+    <screenshot>
+      <image>https://raw.githubusercontent.com/amolvenkataraman/gadgetry/main/docs/screenshots/card-import-light.png</image>
+      <caption>Importing photos and videos from an SD card into a dated library</caption>
+    </screenshot>
+    <screenshot>
+      <image>https://raw.githubusercontent.com/amolvenkataraman/gadgetry/main/docs/screenshots/gopro-overview-light.png</image>
+      <caption>A GoPro over the official Open GoPro API</caption>
+    </screenshot>
+  </screenshots>
+
+  <content_rating type="oars-1.1"/>
+
+  <releases>
+    <!-- Keep in sync with gadgetry/__init__.py __version__. TODO: set the real release date when tagging. -->
+    <release version="0.1.0" date="2026-12-05" type="development">
+      <description>
+        <p>First packaged version: desktop app and CLI for Android phones (apps, debloat, APK library, settings profiles, backup, tools), cameras, GoPros and SD cards (imports, clocks, GoPro settings, card checks and formatting).</p>
+      </description>
+    </release>
+  </releases>
+</component>

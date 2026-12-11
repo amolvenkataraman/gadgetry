@@ -1,0 +1,6 @@
+[{"ifindex":1,"ifname":"lo","flags":["LOOPBACK","UP"],"operstate":"UNKNOWN","addr_info":[{"family":"inet","local":"127.0.0.1","prefixlen":8}]},
+ {"ifindex":2,"ifname":"wlp2s0","operstate":"UP","addr_info":[{"family":"inet","local":"192.168.1.20","prefixlen":24},{"family":"inet6","local":"fe80::1","prefixlen":64}]},
+ {"ifindex":5,"ifname":"enxd6a1b2c3d4e5","operstate":"UP","addr_info":[{"family":"inet","local":"172.25.157.54","prefixlen":24}]},
+ {"ifindex":6,"ifname":"enx0242ac110002","operstate":"UNKNOWN","addr_info":[]},
+ {"ifindex":7,"ifname":"wlx00c0ca000001","operstate":"UP","addr_info":[{"family":"inet","local":"10.5.5.100","prefixlen":24}]},
+ {"ifindex":8,"ifname":"docker0","operstate":"DOWN","addr_info":[{"family":"inet","local":"172.17.0.1","prefixlen":16}]}]

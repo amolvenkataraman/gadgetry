@@ -1,0 +1,209 @@
+# Flatpak manifest for Gadgetry (GTK 3 + PyGObject from the GNOME runtime, adb built from source).
+#
+# Status: written, NOT built. Nothing here has been run through flatpak-builder yet.
+#
+# Local build (from packaging/flatpak/ in the repository, or `make flatpak` at its root; needs flatpak-builder
+# and network for the sources):
+#   flatpak install flathub org.gnome.Sdk//51 org.gnome.Platform//51
+#   flatpak-builder --user --install --force-clean build-dir com.amolven.gadgetry.yml
+#   flatpak run com.amolven.gadgetry
+#
+# Before a Flathub submission (search for "TODO"):
+#   * fill in every sha256 marked TODO; flatpak-builder prints the real hash when it doesn't match,
+#     or compute it locally with sha256sum on the downloaded archive.
+#   * replace the local `type: dir` source of the gadgetry module with a
+#     `type: git` source (url + tag + commit) of the public repository. Flathub does not accept local paths.
+#   * add screenshots (licence: GPL-3.0-or-later, see LICENSE).
+#
+# Runtime: GNOME 51 ("A Coruna", released 2026-09-16) is the current stable GNOME runtime on Flathub.
+# Check what is current with:  flatpak remote-info flathub org.gnome.Platform//51
+# The GNOME runtime ships python3, PyGObject and GTK 3 (TODO: re-check GTK 3 is still in //51 on first build).
+#
+# USB / udev note (the app must handle this, see packaging/README.md):
+#   Flatpak cannot install udev rules. --device=all exposes /dev/bus/usb, but the HOST still decides whether
+#   the user may open the phone's USB node. Without a host rule, `adb devices` lists the phone as
+#   "no permissions (missing udev rules? ...)". gadgetry must detect that state and show the one-line host fix
+#   (e.g. Debian/Ubuntu: `sudo apt install android-sdk-platform-tools-common`, Fedora: `android-tools`,
+#   Arch: `android-udev`), then ask the user to replug the phone.
+#
+# Other sandbox notes:
+#   * ~/.android is persisted inside the sandbox, so the Flatpak has its own adb key: the phone will ask to
+#     authorise this computer again the first time.
+#   * --share=network shares the host network namespace. If the host already runs an adb server on port 5037,
+#     the bundled adb talks to it (and restarts it if the versions differ). That is normal adb behaviour.
+#   * scrcpy is not bundled, so "Mirror" is unavailable in the Flatpak build (TODO: optional scrcpy module).
+#   * exiftool and ffprobe aren't in the runtime, so imports date files by the device's timestamps (camera clocks
+#     can be corrected with the clock offset). TODO: optional perl-Image-ExifTool module.
+#   * exfatprogs / dosfstools run on the host (UDisks does the formatting there), so nothing to bundle.
+
+id: com.amolven.gadgetry
+runtime: org.gnome.Platform
+runtime-version: '51'
+sdk: org.gnome.Sdk
+command: gadgetry
+
+finish-args:
+  - --device=all          # raw USB access for adb (/dev/bus/usb)
+  - --share=network       # adb client <-> adb server on localhost:5037, wireless adb, and GoPros (Open GoPro HTTP
+                          # on the camera's USB network 172.2X.1YZ.51:8080 or its Wi-Fi AP 10.5.5.9:8080)
+  - --share=ipc
+  - --socket=fallback-x11
+  - --socket=wayland
+  - --persist=.android    # adb keys (adbkey, adbkey.pub) survive restarts
+  # SD cards and USB drives: storage.py talks to UDisks2 on the system bus. Mount/unmount/eject/format/image calls
+  # are still authorised by the HOST's polkit (the password prompt comes from the host), so the sandbox doesn't get
+  # more than the user already has. Flathub reviewers ask for a reason for this one; "formats and checks SD cards"
+  # is the reason. Without it the card pages report "UDisks2 isn't available".
+  - --system-talk-name=org.freedesktop.UDisks2
+  # Cameras (PTP/MTP) go through gvfs on the host: GIO inside the sandbox reaches the host's gvfs daemons and
+  # volume monitors over the session bus. Caveats: the gvfs version inside the GNOME runtime must speak the same
+  # D-Bus protocol as the host's (usually fine, but not guaranteed across very different versions), and the files
+  # are read through gvfs URIs (gphoto2://, mtp://), not through ~/.gvfs FUSE paths, which the sandbox can't see.
+  # The gphoto2 command (battery, camera settings, clock) isn't in the runtime, so those need a host install and
+  # are unavailable in the Flatpak (TODO: optional libgphoto2 + gphoto2 modules).
+  - --talk-name=org.gtk.vfs.*
+  # Default import libraries. Mounted cards live under /media or /run/media on the host; to import from a card
+  # by its mount point the sandbox also needs to read it (--filesystem=/run/media:ro / /media:ro); until a
+  # reviewer agrees to that, users pick the card folder through the file chooser portal. TODO: decide.
+  - --filesystem=xdg-pictures
+  - --filesystem=xdg-videos
+  # Optional, not enabled (decide before submitting; Flathub reviewers ask for a reason for each):
+  # - --filesystem=~/PhoneBackups:create   # phone_backup.py's default destination ($PHONE_BACKUP_DEST)
+  # Without it, app data goes to ~/.var/app/com.amolven.gadgetry/data/gadgetry (gadgetry honours $XDG_DATA_HOME),
+  # and folders picked through Gtk.FileChooserNative arrive via the document portal.
+
+cleanup:
+  - /include
+  - /lib/pkgconfig
+  - /lib/cmake
+  - /share/man
+  - '*.a'
+  - '*.la'
+
+modules:
+  # ---------------------------------------------------------------------------------------------------------
+  # adb, built from source with the CMake port of AOSP's android-tools (https://github.com/nmeum/android-tools).
+  # Built from source it is Apache-2.0 (plus BSD/MIT bits); Google's prebuilt platform-tools zip, which
+  # OpenAndroidInstaller's Flathub manifest downloads, is under the Android SDK licence instead.
+  # Dependencies (from vendor/CMakeLists.txt): brotli, lz4, pcre2, zstd (all in the GNOME/freedesktop SDK),
+  # protobuf (+ abseil), googletest headers, fmt and libusb (both bundled in the tarball, see options below).
+  # TODO: if `pkg-config --modversion protobuf` already works inside org.gnome.Sdk//51, drop the abseil and
+  # protobuf modules below.
+  # ---------------------------------------------------------------------------------------------------------
+  - name: googletest            # build-time only (android-tools includes gtest headers)
+    buildsystem: cmake-ninja
+    config-opts:
+      - -DCMAKE_BUILD_TYPE=Release
+      - -DBUILD_GMOCK=ON
+      - -DINSTALL_GTEST=ON
+    cleanup:
+      - '*'
+    sources:
+      - type: archive
+        url: https://github.com/google/googletest/archive/refs/tags/v1.17.0.tar.gz
+        sha256: TODO-sha256-googletest-1.17.0
+
+  - name: abseil-cpp
+    buildsystem: cmake-ninja
+    config-opts:
+      - -DCMAKE_BUILD_TYPE=Release
+      - -DCMAKE_CXX_STANDARD=17
+      - -DCMAKE_POSITION_INDEPENDENT_CODE=ON
+      - -DBUILD_SHARED_LIBS=ON
+      - -DABSL_PROPAGATE_CXX_STD=ON
+      - -DABSL_BUILD_TESTING=OFF
+    sources:
+      - type: archive
+        # Abseil LTS that protobuf 29.x is built against.
+        url: https://github.com/abseil/abseil-cpp/archive/refs/tags/20240722.0.tar.gz
+        sha256: TODO-sha256-abseil-cpp-20240722.0
+
+  - name: protobuf
+    buildsystem: cmake-ninja
+    config-opts:
+      - -DCMAKE_BUILD_TYPE=Release
+      - -DCMAKE_CXX_STANDARD=17
+      - -DCMAKE_POSITION_INDEPENDENT_CODE=ON
+      - -Dprotobuf_BUILD_SHARED_LIBS=ON
+      - -Dprotobuf_BUILD_TESTS=OFF
+      - -Dprotobuf_ABSL_PROVIDER=package
+    cleanup:
+      - /bin                    # protoc is only needed at build time
+    sources:
+      - type: archive
+        url: https://github.com/protocolbuffers/protobuf/releases/download/v29.3/protobuf-29.3.tar.gz
+        sha256: TODO-sha256-protobuf-29.3
+
+  - name: android-tools-adb
+    buildsystem: simple
+    build-commands:
+      - >-
+        cmake -S . -B _build -G Ninja
+        -DCMAKE_BUILD_TYPE=Release
+        -DCMAKE_INSTALL_PREFIX=${FLATPAK_DEST}
+        -DCMAKE_PREFIX_PATH=${FLATPAK_DEST}
+        -DANDROID_TOOLS_USE_BUNDLED_FMT=ON
+        -DANDROID_TOOLS_USE_BUNDLED_LIBUSB=ON
+      - ninja -C _build adb     # only adb; fastboot, mke2fs etc. are not needed
+      - install -Dm755 _build/vendor/adb ${FLATPAK_DEST}/bin/adb   # TODO: confirm output path on first build
+      # Licence texts for the shipped binary (AOSP NOTICE files, Apache-2.0 and bundled BSD/MIT parts).
+      - install -Dm644 vendor/adb/NOTICE ${FLATPAK_DEST}/share/licenses/com.amolven.gadgetry/adb-NOTICE
+    sources:
+      - type: archive
+        # 37.0.0p1 = AOSP android-17.0.0_r1 + fixes. sha256 copied from Termux's android-tools build.sh,
+        # which builds this exact tarball (not re-verified here). For 37.0.0 the release notes list
+        # 2725d09f892a3a38e534429f47a321f58ecf6a3169caa42c915fb2cb7d46be0e.
+        url: https://github.com/nmeum/android-tools/releases/download/37.0.0p1/android-tools-37.0.0p1.tar.xz
+        sha256: 2c6de1abe16b211c7d9f59276217e14fd9e0e18b20e331d3c84358f5dffd576e   # TODO: verify on first build
+
+  # ---------------------------------------------------------------------------------------------------------
+  # gadgetry itself: pure Python, uses python3 + PyGObject + GTK 3 from the runtime.
+  # Layout mirrors the .deb: /app/lib/gadgetry/gadgetry/ is the package (android/phone_backup.py and
+  # android/wa_decrypt.py included), run by the launcher as `python3 /app/lib/gadgetry/gadgetry`.
+  # The tray's status icons go to /app/lib/gadgetry/packaging/icons/status: that is where the code looks next to
+  # the package (common.PACKAGING_DIR); inside the sandbox /usr/share/gadgetry belongs to the runtime, not to us.
+  # ---------------------------------------------------------------------------------------------------------
+  - name: gadgetry
+    buildsystem: simple
+    build-commands:
+      # Whole package tree (*.py, profiles/*.json, ui/*.css, ...); tests/ and docs/ are skipped by the source.
+      # profiles/my-*.json are personal (same rule as build-deb.sh) and caches are dropped.
+      - install -d ${FLATPAK_DEST}/lib/gadgetry
+      - cp -r src/gadgetry ${FLATPAK_DEST}/lib/gadgetry/gadgetry
+      - rm -f ${FLATPAK_DEST}/lib/gadgetry/gadgetry/profiles/my-*.json
+      - find ${FLATPAK_DEST}/lib/gadgetry/gadgetry -name '*.pyc' -delete
+      - find ${FLATPAK_DEST}/lib/gadgetry/gadgetry -type d -name __pycache__ -prune -exec rm -rf {} +
+      # android/wa_decrypt.py needs python3 `cryptography`, which the runtime lacks: WhatsApp decryption is
+      # unavailable in the Flatpak unless a python3-cryptography module is added (TODO, optional).
+      - python3 -m compileall -q ${FLATPAK_DEST}/lib/gadgetry
+      - install -d ${FLATPAK_DEST}/lib/gadgetry/packaging/icons/status
+      - install -m644 src/packaging/icons/status/gadgetry-status-*.svg ${FLATPAK_DEST}/lib/gadgetry/packaging/icons/status/
+      - install -Dm755 gadgetry-launcher.sh ${FLATPAK_DEST}/bin/gadgetry
+      - install -Dm644 src/packaging/com.amolven.gadgetry.desktop ${FLATPAK_DEST}/share/applications/com.amolven.gadgetry.desktop
+      - install -Dm644 src/packaging/com.amolven.gadgetry.metainfo.xml ${FLATPAK_DEST}/share/metainfo/com.amolven.gadgetry.metainfo.xml
+      - install -Dm644 src/packaging/icons/com.amolven.gadgetry.svg ${FLATPAK_DEST}/share/icons/hicolor/scalable/apps/com.amolven.gadgetry.svg
+      - install -Dm644 src/packaging/icons/com.amolven.gadgetry-symbolic.svg ${FLATPAK_DEST}/share/icons/hicolor/symbolic/apps/com.amolven.gadgetry-symbolic.svg
+    sources:
+      # TODO(flathub): replace this local source with a git source of the public repo, e.g.
+      #   - type: git
+      #     url: https://github.com/amolvenkataraman/gadgetry.git
+      #     tag: v0.1.0
+      #     commit: TODO
+      #     dest: src
+      - type: dir
+        path: ../..             # the repository root (README.md, gadgetry/, packaging/)
+        dest: src
+        skip:
+          - .git
+          - .venv
+          - tests
+          - docs
+          - __pycache__
+          - packaging/dist
+          - packaging/flatpak/build-dir
+          - packaging/flatpak/.flatpak-builder
+      - type: script
+        dest-filename: gadgetry-launcher.sh
+        commands:
+          - '[ "$#" -eq 0 ] && set -- gui      # no arguments (app menu, `flatpak run`) opens the desktop app'
+          - exec python3 /app/lib/gadgetry/gadgetry "$@"

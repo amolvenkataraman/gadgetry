@@ -1,0 +1,96 @@
+# GitHub Actions: build the unsigned Windows and macOS artefacts on GitHub's free hosted runners.
+# WRITTEN BUT NEVER RUN, and inactive where it is: GitHub only runs workflows in .github/workflows/. To use it:
+#   mkdir -p .github/workflows && cp packaging/github-actions/build-windows-macos.yml .github/workflows/
+# commit and push, then start it from the Actions tab (workflow_dispatch) or push a tag v*. Every step runs from the
+# repository root (the folder with README.md and the gadgetry/ package). Free for public repositories; private ones use the account's free minutes (macOS minutes count
+# 10x). Nothing is signed or notarised (no paid accounts, see packaging/README.md), and adb is never bundled.
+#
+# Runner labels and actions as of 2026-12: windows-2025, macos-15 (arm64), macos-15-intel (x86_64; GitHub plans to
+# end Intel images when macOS 15 is retired, autumn 2027). https://docs.github.com/actions/reference/runners/github-hosted-runners
+# msys2/setup-msys2: https://github.com/msys2/setup-msys2
+name: build-windows-macos
+
+on:
+  workflow_dispatch:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: read
+
+jobs:
+  windows:
+    runs-on: windows-2025
+    defaults:
+      run:
+        shell: msys2 {0}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: msys2/setup-msys2@v2
+        with:
+          msystem: UCRT64
+          update: true
+          install: >-
+            mingw-w64-ucrt-x86_64-python
+            mingw-w64-ucrt-x86_64-python-gobject
+            mingw-w64-ucrt-x86_64-gtk3
+            mingw-w64-ucrt-x86_64-librsvg
+            mingw-w64-ucrt-x86_64-adwaita-icon-theme
+            mingw-w64-ucrt-x86_64-pyinstaller
+            mingw-w64-ucrt-x86_64-python-pillow
+      - name: GTK loads (no window)
+        run: python -c "import gi; gi.require_version('Gtk','3.0'); from gi.repository import Gtk; print(Gtk.get_major_version(), Gtk.get_minor_version())"
+      - name: Platform tests (fake OS data; no devices, no display)
+        run: cd tests && python -m unittest test_platform -v
+      - name: PyInstaller onedir build
+        run: pyinstaller --noconfirm --clean packaging/pyinstaller/gadgetry.spec
+      - name: Smoke test the CLI exe
+        run: ./dist/gadgetry/gadgetry-cli.exe --version
+      - name: Zip
+        shell: pwsh
+        run: |
+          $ver = (Select-String -Path gadgetry\__init__.py -Pattern '__version__\s*=\s*"([^"]+)"').Matches[0].Groups[1].Value
+          Compress-Archive -Path dist\gadgetry -DestinationPath "dist\gadgetry-$ver-windows-x64.zip"
+      - name: Inno Setup installer
+        shell: pwsh
+        run: |
+          $ver = (Select-String -Path gadgetry\__init__.py -Pattern '__version__\s*=\s*"([^"]+)"').Matches[0].Groups[1].Value
+          if (-not (Test-Path "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe")) { choco install innosetup -y --no-progress }
+          & "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe" "/DAppVersion=$ver" packaging\windows\gadgetry.iss
+      - uses: actions/upload-artifact@v4
+        with:
+          name: gadgetry-windows
+          path: |
+            dist/gadgetry-*-windows-x64.zip
+            packaging/windows/Output/gadgetry-*-setup.exe
+
+  macos:
+    strategy:
+      fail-fast: false
+      matrix:
+        runner: [macos-15, macos-15-intel]           # arm64 and x86_64: each build runs only on its own CPU type
+    runs-on: ${{ matrix.runner }}
+    steps:
+      - uses: actions/checkout@v5
+      - name: Homebrew GTK 3 + PyGObject
+        run: |
+          brew update
+          brew install python@3.14 pygobject3 gtk+3 librsvg adwaita-icon-theme
+          "$(brew --prefix python@3.14)/bin/python3.14" -m venv --system-site-packages "$RUNNER_TEMP/venv"
+          "$RUNNER_TEMP/venv/bin/pip" install pyinstaller pillow
+      - name: GTK loads (no window)
+        run: '"$RUNNER_TEMP/venv/bin/python" -c "import gi; gi.require_version(''Gtk'',''3.0''); from gi.repository import Gtk; print(''ok'')"'
+      - name: Platform tests (fake OS data; no devices, no display)
+        run: cd tests && "$RUNNER_TEMP/venv/bin/python" -m unittest test_platform -v
+      - name: PyInstaller .app
+        run: '"$RUNNER_TEMP/venv/bin/pyinstaller" --noconfirm --clean packaging/pyinstaller/gadgetry.spec'
+      - name: Smoke test the CLI twin
+        run: dist/gadgetry.app/Contents/MacOS/gadgetry-cli --version
+      - name: zip + dmg (ditto, hdiutil; unsigned)
+        run: sh packaging/macos/make-dmg.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: gadgetry-${{ matrix.runner }}
+          path: |
+            dist/gadgetry-*-macos-*.zip
+            dist/gadgetry-*-macos-*.dmg

@@ -1,0 +1,22 @@
+Activity Resolver Table:
+  Non-Data Actions:
+Packages:
+  Package [com.whatsapp] (1a2b3c):
+    userId=10300
+    codePath=/data/app/~~ab==/com.whatsapp-cd==
+    primaryCpuAbi=arm64-v8a
+    versionCode=231234 minSdk=21 targetSdk=34
+    versionName=2.24.21.8
+    installerPackageName=com.android.vending
+    firstInstallTime=2024-01-02 10:00:00
+    lastUpdateTime=2026-11-30 09:12:13
+    requested permissions:
+      android.permission.CAMERA
+      android.permission.READ_CONTACTS
+      android.permission.INTERNET
+    install permissions:
+      android.permission.INTERNET: granted=true
+    User 0: ceDataInode=1 installed=true hidden=false suspended=false stopped=false notLaunched=false enabled=0
+      runtime permissions:
+        android.permission.CAMERA: granted=false, flags=[ USER_SET ]
+        android.permission.READ_CONTACTS: granted=true, flags=[ USER_SET ]

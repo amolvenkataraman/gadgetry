@@ -1,0 +1,132 @@
+/* gadgetry look (GTK 3). Only theme colours, one accent (the theme's own) and three semantic colours, so it
+   follows light/dark and the Pop!_OS theme. Loaded by ui/widgets.py; dark tweaks are in style-dark.css. */
+
+@define-color pk_accent @theme_selected_bg_color;
+@define-color pk_accent_fg mix(@theme_selected_bg_color, @theme_fg_color, 0.2);
+@define-color pk_ok #1f8a55;
+@define-color pk_warn #a86c00;
+@define-color pk_bad #c01c28;
+@define-color pk_line alpha(@theme_fg_color, 0.11);
+@define-color pk_info_bg alpha(@theme_selected_bg_color, 0.15);
+
+/* ---- header bar ---- */
+headerbar button.pk-devchip {
+  border-radius: 999px; padding: 2px 12px 2px 12px; min-height: 26px;
+  background-image: none; background-color: alpha(currentColor, 0.07);
+  border: none; box-shadow: none; text-shadow: none;
+}
+headerbar button.pk-devchip:hover { background-color: alpha(currentColor, 0.11); }
+headerbar button.pk-devchip:checked { background-color: alpha(currentColor, 0.15); }
+.pk-dot { min-width: 8px; min-height: 8px; border-radius: 99px; background-color: alpha(currentColor, 0.35); }
+.pk-dot.ok { background-color: @pk_ok; }
+.pk-dot.warn { background-color: @pk_warn; }
+.pk-dot.bad { background-color: @pk_bad; }
+.pk-devname { font-weight: 700; }
+.pk-devsub { opacity: 0.6; }
+.pk-modelabel { font-size: 9.5pt; opacity: 0.75; }
+.pk-modelabel.live { color: @pk_bad; opacity: 1; font-weight: 700; }
+switch.pk-live:checked { background-image: none; background-color: @pk_bad; border-color: shade(@pk_bad, 0.8); }
+
+/* ---- safety banner ---- */
+.pk-banner { padding: 7px 18px; border-bottom: 1px solid transparent; }
+.pk-banner.safe { background-color: alpha(@pk_ok, 0.10); border-color: alpha(@pk_ok, 0.25); }
+.pk-banner.safe image { color: @pk_ok; }
+.pk-banner.live { background-color: alpha(@pk_bad, 0.11); border-color: alpha(@pk_bad, 0.30); }
+.pk-banner.live image { color: @pk_bad; }
+.pk-banner.warn { background-color: alpha(@pk_warn, 0.13); border-color: alpha(@pk_warn, 0.32); }
+.pk-banner.warn image { color: @pk_warn; }
+.pk-banner.inline { border-radius: 10px; border-width: 1px; border-style: solid; padding: 9px 12px; }
+
+/* ---- sidebar ---- */
+.pk-side { background-color: alpha(currentColor, 0.035); border-right: 1px solid @pk_line; }
+.pk-side list { background-color: transparent; }
+.pk-side row { border-radius: 8px; margin: 1px 8px; padding: 7px 10px; }
+.pk-side row:hover { background-color: alpha(currentColor, 0.05); }
+.pk-side row:selected { background-color: @pk_info_bg; color: @pk_accent_fg; }
+.pk-side row:selected image, .pk-side row:selected label { color: @pk_accent_fg; }
+.pk-side row.pk-side-head, .pk-side row.pk-side-head:hover { background-color: transparent; padding: 14px 10px 3px 10px; }
+.pk-side-title { font-weight: 800; font-size: 13pt; }
+.pk-side-sub { font-size: 9pt; opacity: 0.6; }
+.pk-section { font-weight: 700; font-size: 8.5pt; opacity: 0.55; }
+
+/* ---- page ---- */
+.pk-h1 { font-size: 19pt; font-weight: 800; }
+.pk-sub { opacity: 0.65; }
+.pk-group-title { font-weight: 700; }
+.pk-section-title { font-weight: 800; font-size: 12.5pt; }
+.pk-group-desc { opacity: 0.65; font-size: 9.5pt; }
+.pk-caption { font-size: 9pt; opacity: 0.65; }
+.pk-mono { font-family: monospace; }
+.pk-card { border-radius: 12px; border: 1px solid @pk_line; background-color: @theme_base_color; padding: 16px 18px; }
+.pk-big { font-size: 22pt; font-weight: 800; }
+.pk-card levelbar block { min-height: 8px; border-radius: 99px; }
+.pk-card levelbar trough { border-radius: 99px; padding: 0; }
+.pk-card levelbar block.filled { background-color: @pk_accent; border-color: transparent; }
+.pk-card levelbar.warn block.filled { background-color: @pk_warn; }
+.pk-card levelbar.bad block.filled { background-color: @pk_bad; }
+button.pk-link { padding: 0; min-height: 0; color: @pk_accent_fg; }
+button.pk-link label { text-decoration-line: underline; }
+
+/* ---- boxed lists and action rows ---- */
+list.pk-boxed { background-color: @theme_base_color; border: 1px solid @pk_line; border-radius: 12px; }
+list.pk-boxed > row { padding: 0; border-radius: 0; }
+list.pk-boxed > row:first-child { border-top-left-radius: 11px; border-top-right-radius: 11px; }
+list.pk-boxed > row:last-child { border-bottom-left-radius: 11px; border-bottom-right-radius: 11px; }
+list.pk-boxed > row:hover { background-color: transparent; }
+list.pk-boxed > row.activatable:hover { background-color: alpha(currentColor, 0.04); }
+list.pk-boxed > row:selected { background-color: alpha(@pk_accent, 0.12); color: @theme_fg_color; }
+list.pk-boxed separator { background-color: @pk_line; min-height: 1px; margin: 0; }
+.pk-row { padding: 9px 14px; min-height: 34px; }
+.pk-row-sub { font-size: 9pt; opacity: 0.65; }
+.pk-rowicon { opacity: 0.75; }
+.pk-placeholder { padding: 18px; opacity: 0.6; }
+
+/* ---- long lists (TreeView) styled like boxed lists ---- */
+.pk-listframe { background-color: @theme_base_color; border: 1px solid @pk_line; border-radius: 12px; padding: 4px; }
+.pk-listframe scrolledwindow, .pk-listframe viewport { background-color: transparent; border: none; }
+treeview.view.pk-list { background-color: @theme_base_color; border-top-color: @pk_line; }
+treeview.view.pk-list:selected { background-color: alpha(@pk_accent, 0.13); color: @theme_fg_color; }
+treeview.view.pk-list:hover { background-color: transparent; }
+treeview.view.pk-list check { margin: 0; }
+
+/* ---- pills, avatars, numbered steps ---- */
+.pk-pill { border-radius: 999px; padding: 2px 10px; font-size: 8.5pt; font-weight: 700; }
+.pk-pill.ok { background-color: alpha(@pk_ok, 0.15); color: @pk_ok; }
+.pk-pill.warn { background-color: alpha(@pk_warn, 0.17); color: @pk_warn; }
+.pk-pill.bad { background-color: alpha(@pk_bad, 0.14); color: @pk_bad; }
+.pk-pill.info { background-color: @pk_info_bg; color: @pk_accent_fg; }
+.pk-pill.mute { background-color: alpha(currentColor, 0.08); }
+.pk-avatar { border-radius: 10px; min-width: 36px; min-height: 36px; font-weight: 800; color: #ffffff; }
+.pk-step { border-radius: 999px; min-width: 26px; min-height: 26px; font-weight: 800;
+           background-color: @pk_info_bg; color: @pk_accent_fg; }
+
+/* ---- bottom action bar ---- */
+.pk-actionbar { border-top: 1px solid @pk_line; padding: 10px 18px; background-color: @theme_base_color; }
+
+/* ---- status page (empty states) ---- */
+.pk-status-icon { opacity: 0.4; }
+.pk-status-title { font-size: 20pt; font-weight: 800; }
+button.pill { border-radius: 999px; padding-left: 18px; padding-right: 18px; }
+
+/* ---- confirmations and notes ---- */
+.pk-dialog-title { font-size: 16pt; font-weight: 800; }
+.pk-note { border-radius: 10px; padding: 9px 12px; background-color: alpha(@pk_warn, 0.12); }
+.pk-note image { color: @pk_warn; }
+.pk-note.bad { background-color: alpha(@pk_bad, 0.10); }
+.pk-note.bad image { color: @pk_bad; }
+.pk-note.info { background-color: @pk_info_bg; }
+.pk-note.info image { color: @pk_accent_fg; }
+.pk-copy { border-radius: 10px; border: 1px solid @pk_line; padding: 8px 8px 8px 12px; background-color: @theme_base_color; }
+.pk-copy > label { font-family: monospace; font-size: 9pt; }
+.pk-result { padding: 2px 2px 6px 2px; }
+
+/* ---- job log panel and toast ---- */
+.pk-logpanel { border-top: 1px solid @pk_line; padding: 8px 14px 12px 14px; }
+.pk-logframe { border-radius: 10px; border: 1px solid @pk_line; padding: 3px; background-color: @theme_base_color; }
+textview.pk-log, textview.pk-log text { font-family: monospace; font-size: 9pt; background-color: @theme_base_color; }
+.pk-toast { background-color: alpha(@theme_fg_color, 0.92); color: @theme_base_color; border-radius: 999px;
+            padding: 9px 20px; }
+.pk-toast.err { background-color: @pk_bad; color: #ffffff; }
+.pk-toast-btn { color: inherit; font-weight: bold; padding: 0 6px; min-height: 0; border: none; box-shadow: none;
+                background: none; }
+.pk-toast-btn label { color: inherit; }

@@ -1,0 +1,18 @@
+Latency: 1ms [512B Data Write]
+Data-Free: 119362048K / 239362048K total = 49% free
+Cache-Free: 0K / 0K total = 0% free
+System-Free: 0K / 10000000K total = 0% free
+File-based Encryption: true
+App Size: 9000000000
+App Data Size: 12000000000
+App Cache Size: 900000000
+Photos Size: 30000000000
+Videos Size: 20000000000
+Audio Size: 1000000000
+Downloads Size: 500000000
+System Size: 15000000000
+Other Size: 4000000000
+Package Names: ["com.whatsapp","com.samsung.android.bixby.agent","org.example.notes"]
+App Sizes: [120000000,30000000,5000000]
+App Data Sizes: [4000000000,1000000,200000]
+Cache Sizes: [300000000,500000,10000]

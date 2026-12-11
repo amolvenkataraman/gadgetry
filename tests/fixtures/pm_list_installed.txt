@@ -1,0 +1,16 @@
+package:com.android.systemui
+package:com.android.settings
+package:com.android.phone
+package:com.sec.android.app.launcher
+package:com.samsung.android.honeyboard
+package:com.google.android.apps.messaging
+package:com.google.android.gms
+package:com.samsung.android.bixby.agent
+package:com.samsung.android.app.spage
+package:com.samsung.android.game.gos
+package:com.samsung.android.messaging
+package:com.whatsapp
+package:org.example.notes
+package:org.example.sig
+package:com.microsoft.skydrive
+package:com.android.vending

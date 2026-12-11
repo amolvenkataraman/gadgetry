@@ -1,0 +1,718 @@
+{
+ "/org/freedesktop/UDisks2/Manager": {
+  "org.freedesktop.UDisks2.Manager": {
+   "DefaultEncryptionType": "luks1",
+   "SupportedEncryptionTypes": [
+    "luks1",
+    "luks2"
+   ],
+   "SupportedFilesystems": [
+    "ext2",
+    "ext3",
+    "ext4",
+    "vfat",
+    "ntfs",
+    "exfat",
+    "xfs",
+    "btrfs",
+    "udf",
+    "f2fs",
+    "swap"
+   ],
+   "Version": "2.9.4"
+  }
+ },
+ "/org/freedesktop/UDisks2/block_devices/dm_2d0": {
+  "org.freedesktop.UDisks2.Block": {
+   "Configuration": [],
+   "CryptoBackingDevice": "/org/freedesktop/UDisks2/block_devices/nvme0n1p3",
+   "Device": "/dev/dm-0",
+   "DeviceNumber": 64768,
+   "Drive": "/",
+   "HintAuto": false,
+   "HintIconName": "",
+   "HintIgnore": false,
+   "HintName": "",
+   "HintPartitionable": true,
+   "HintSymbolicIconName": "",
+   "HintSystem": true,
+   "Id": "",
+   "IdLabel": "cryptswap",
+   "IdType": "swap",
+   "IdUUID": "",
+   "IdUsage": "other",
+   "IdVersion": "1",
+   "MDRaid": "/",
+   "MDRaidMember": "/",
+   "PreferredDevice": "/dev/mapper/cryptswap",
+   "ReadOnly": false,
+   "Size": 4292869632,
+   "Symlinks": [
+    "/dev/mapper/cryptswap"
+   ],
+   "UserspaceMountOptions": []
+  },
+  "org.freedesktop.UDisks2.Swapspace": {
+   "Active": true
+  }
+ },
+ "/org/freedesktop/UDisks2/block_devices/loop0": {
+  "org.freedesktop.UDisks2.Block": {
+   "Configuration": [],
+   "CryptoBackingDevice": "/",
+   "Device": "/dev/loop0",
+   "DeviceNumber": 1792,
+   "Drive": "/",
+   "HintAuto": false,
+   "HintIconName": "",
+   "HintIgnore": false,
+   "HintName": "",
+   "HintPartitionable": true,
+   "HintSymbolicIconName": "",
+   "HintSystem": true,
+   "Id": "",
+   "IdLabel": "",
+   "IdType": "",
+   "IdUUID": "",
+   "IdUsage": "",
+   "IdVersion": "",
+   "MDRaid": "/",
+   "MDRaidMember": "/",
+   "PreferredDevice": "/dev/loop0",
+   "ReadOnly": false,
+   "Size": 0,
+   "Symlinks": [],
+   "UserspaceMountOptions": []
+  },
+  "org.freedesktop.UDisks2.Loop": {
+   "Autoclear": false,
+   "BackingFile": "",
+   "SetupByUID": 0
+  }
+ },
+ "/org/freedesktop/UDisks2/block_devices/nvme0n1": {
+  "org.freedesktop.UDisks2.Block": {
+   "Configuration": [],
+   "CryptoBackingDevice": "/",
+   "Device": "/dev/nvme0n1",
+   "DeviceNumber": 66304,
+   "Drive": "/org/freedesktop/UDisks2/drives/Example_NVMe_SSD_512GB_FAKE0SYS0001",
+   "HintAuto": false,
+   "HintIconName": "",
+   "HintIgnore": false,
+   "HintName": "",
+   "HintPartitionable": true,
+   "HintSymbolicIconName": "",
+   "HintSystem": true,
+   "Id": "",
+   "IdLabel": "",
+   "IdType": "",
+   "IdUUID": "",
+   "IdUsage": "",
+   "IdVersion": "",
+   "MDRaid": "/",
+   "MDRaidMember": "/",
+   "PreferredDevice": "/dev/nvme0n1",
+   "ReadOnly": false,
+   "Size": 512110190592,
+   "Symlinks": [],
+   "UserspaceMountOptions": []
+  },
+  "org.freedesktop.UDisks2.PartitionTable": {
+   "Partitions": [
+    "/org/freedesktop/UDisks2/block_devices/nvme0n1p1",
+    "/org/freedesktop/UDisks2/block_devices/nvme0n1p2",
+    "/org/freedesktop/UDisks2/block_devices/nvme0n1p3"
+   ],
+   "Type": "gpt"
+  }
+ },
+ "/org/freedesktop/UDisks2/block_devices/nvme0n1p1": {
+  "org.freedesktop.UDisks2.Block": {
+   "Configuration": [],
+   "CryptoBackingDevice": "/",
+   "Device": "/dev/nvme0n1p1",
+   "DeviceNumber": 66305,
+   "Drive": "/org/freedesktop/UDisks2/drives/Example_NVMe_SSD_512GB_FAKE0SYS0001",
+   "HintAuto": false,
+   "HintIconName": "",
+   "HintIgnore": false,
+   "HintName": "",
+   "HintPartitionable": true,
+   "HintSymbolicIconName": "",
+   "HintSystem": true,
+   "Id": "",
+   "IdLabel": "",
+   "IdType": "vfat",
+   "IdUUID": "AB12-CD34",
+   "IdUsage": "filesystem",
+   "IdVersion": "FAT32",
+   "MDRaid": "/",
+   "MDRaidMember": "/",
+   "PreferredDevice": "/dev/nvme0n1p1",
+   "ReadOnly": false,
+   "Size": 1071644160,
+   "Symlinks": [],
+   "UserspaceMountOptions": []
+  },
+  "org.freedesktop.UDisks2.Filesystem": {
+   "MountPoints": [
+    "/boot/efi"
+   ],
+   "Size": 0
+  },
+  "org.freedesktop.UDisks2.Partition": {
+   "Flags": 0,
+   "IsContained": false,
+   "IsContainer": false,
+   "Name": "",
+   "Number": 1,
+   "Offset": 2097152,
+   "Size": 1071644160,
+   "Table": "/org/freedesktop/UDisks2/block_devices/nvme0n1",
+   "Type": "c12a7328-f81f-11d2-ba4b-00a0c93ec93b",
+   "UUID": ""
+  }
+ },
+ "/org/freedesktop/UDisks2/block_devices/nvme0n1p2": {
+  "org.freedesktop.UDisks2.Block": {
+   "Configuration": [],
+   "CryptoBackingDevice": "/",
+   "Device": "/dev/nvme0n1p2",
+   "DeviceNumber": 66306,
+   "Drive": "/org/freedesktop/UDisks2/drives/Example_NVMe_SSD_512GB_FAKE0SYS0001",
+   "HintAuto": false,
+   "HintIconName": "",
+   "HintIgnore": false,
+   "HintName": "",
+   "HintPartitionable": true,
+   "HintSymbolicIconName": "",
+   "HintSystem": true,
+   "Id": "",
+   "IdLabel": "",
+   "IdType": "ext4",
+   "IdUUID": "11111111-2222-3333-4444-555555555555",
+   "IdUsage": "filesystem",
+   "IdVersion": "1.0",
+   "MDRaid": "/",
+   "MDRaidMember": "/",
+   "PreferredDevice": "/dev/nvme0n1p2",
+   "ReadOnly": false,
+   "Size": 502444416512,
+   "Symlinks": [],
+   "UserspaceMountOptions": []
+  },
+  "org.freedesktop.UDisks2.Filesystem": {
+   "MountPoints": [
+    "/"
+   ],
+   "Size": 502444412928
+  },
+  "org.freedesktop.UDisks2.Partition": {
+   "Flags": 0,
+   "IsContained": false,
+   "IsContainer": false,
+   "Name": "",
+   "Number": 2,
+   "Offset": 1073741824,
+   "Size": 502444416512,
+   "Table": "/org/freedesktop/UDisks2/block_devices/nvme0n1",
+   "Type": "0fc63daf-8483-4772-8e79-3d69d8477de4",
+   "UUID": ""
+  }
+ },
+ "/org/freedesktop/UDisks2/block_devices/nvme0n1p3": {
+  "org.freedesktop.UDisks2.Block": {
+   "Configuration": [],
+   "CryptoBackingDevice": "/",
+   "Device": "/dev/nvme0n1p3",
+   "DeviceNumber": 66307,
+   "Drive": "/org/freedesktop/UDisks2/drives/Example_NVMe_SSD_512GB_FAKE0SYS0001",
+   "HintAuto": false,
+   "HintIconName": "",
+   "HintIgnore": false,
+   "HintName": "",
+   "HintPartitionable": true,
+   "HintSymbolicIconName": "",
+   "HintSystem": true,
+   "Id": "",
+   "IdLabel": "",
+   "IdType": "crypto_LUKS",
+   "IdUUID": "66666666-7777-8888-9999-000000000000",
+   "IdUsage": "crypto",
+   "IdVersion": "1",
+   "MDRaid": "/",
+   "MDRaidMember": "/",
+   "PreferredDevice": "/dev/nvme0n1p3",
+   "ReadOnly": false,
+   "Size": 4294966784,
+   "Symlinks": [],
+   "UserspaceMountOptions": []
+  },
+  "org.freedesktop.UDisks2.Encrypted": {
+   "ChildConfiguration": [],
+   "CleartextDevice": "/org/freedesktop/UDisks2/block_devices/dm_2d0",
+   "HintEncryptionType": "luks1",
+   "MetadataSize": 2097152
+  },
+  "org.freedesktop.UDisks2.Partition": {
+   "Flags": 0,
+   "IsContained": false,
+   "IsContainer": false,
+   "Name": "",
+   "Number": 3,
+   "Offset": 503518158848,
+   "Size": 4294966784,
+   "Table": "/org/freedesktop/UDisks2/block_devices/nvme0n1",
+   "Type": "0657fd6d-a4ab-43c4-84e5-0933c84b4f4f",
+   "UUID": ""
+  }
+ },
+ "/org/freedesktop/UDisks2/block_devices/sdb": {
+  "org.freedesktop.UDisks2.Block": {
+   "Configuration": [],
+   "CryptoBackingDevice": "/",
+   "Device": "/dev/sdb",
+   "DeviceNumber": 2064,
+   "Drive": "/org/freedesktop/UDisks2/drives/Generic_STORAGE_DEVICE_000000001536_0_1",
+   "HintAuto": true,
+   "HintIconName": "",
+   "HintIgnore": false,
+   "HintName": "",
+   "HintPartitionable": true,
+   "HintSymbolicIconName": "",
+   "HintSystem": false,
+   "Id": "",
+   "IdLabel": "",
+   "IdType": "",
+   "IdUUID": "",
+   "IdUsage": "",
+   "IdVersion": "",
+   "MDRaid": "/",
+   "MDRaidMember": "/",
+   "PreferredDevice": "/dev/sdb",
+   "ReadOnly": false,
+   "Size": 63864569856,
+   "Symlinks": [],
+   "UserspaceMountOptions": []
+  },
+  "org.freedesktop.UDisks2.PartitionTable": {
+   "Partitions": [
+    "/org/freedesktop/UDisks2/block_devices/sdb1"
+   ],
+   "Type": "dos"
+  }
+ },
+ "/org/freedesktop/UDisks2/block_devices/sdb1": {
+  "org.freedesktop.UDisks2.Block": {
+   "Configuration": [],
+   "CryptoBackingDevice": "/",
+   "Device": "/dev/sdb1",
+   "DeviceNumber": 2065,
+   "Drive": "/org/freedesktop/UDisks2/drives/Generic_STORAGE_DEVICE_000000001536_0_1",
+   "HintAuto": true,
+   "HintIconName": "",
+   "HintIgnore": false,
+   "HintName": "",
+   "HintPartitionable": true,
+   "HintSymbolicIconName": "",
+   "HintSystem": false,
+   "Id": "",
+   "IdLabel": "EOS_DIGITAL",
+   "IdType": "exfat",
+   "IdUUID": "1A2B-3C4D",
+   "IdUsage": "filesystem",
+   "IdVersion": "1.0",
+   "MDRaid": "/",
+   "MDRaidMember": "/",
+   "PreferredDevice": "/dev/sdb1",
+   "ReadOnly": false,
+   "Size": 63860375552,
+   "Symlinks": [],
+   "UserspaceMountOptions": []
+  },
+  "org.freedesktop.UDisks2.Filesystem": {
+   "MountPoints": [
+    "/media/user/EOS_DIGITAL"
+   ],
+   "Size": 0
+  },
+  "org.freedesktop.UDisks2.Partition": {
+   "Flags": 0,
+   "IsContained": false,
+   "IsContainer": false,
+   "Name": "",
+   "Number": 1,
+   "Offset": 4194304,
+   "Size": 63860375552,
+   "Table": "/org/freedesktop/UDisks2/block_devices/sdb",
+   "Type": "0x07",
+   "UUID": ""
+  }
+ },
+ "/org/freedesktop/UDisks2/block_devices/sdc": {
+  "org.freedesktop.UDisks2.Block": {
+   "Configuration": [],
+   "CryptoBackingDevice": "/",
+   "Device": "/dev/sdc",
+   "DeviceNumber": 2080,
+   "Drive": "/org/freedesktop/UDisks2/drives/SanDisk_Ultra_4C530001230101119174",
+   "HintAuto": true,
+   "HintIconName": "",
+   "HintIgnore": false,
+   "HintName": "",
+   "HintPartitionable": true,
+   "HintSymbolicIconName": "",
+   "HintSystem": false,
+   "Id": "",
+   "IdLabel": "",
+   "IdType": "",
+   "IdUUID": "",
+   "IdUsage": "",
+   "IdVersion": "",
+   "MDRaid": "/",
+   "MDRaidMember": "/",
+   "PreferredDevice": "/dev/sdc",
+   "ReadOnly": false,
+   "Size": 15376318464,
+   "Symlinks": [],
+   "UserspaceMountOptions": []
+  },
+  "org.freedesktop.UDisks2.PartitionTable": {
+   "Partitions": [
+    "/org/freedesktop/UDisks2/block_devices/sdc1"
+   ],
+   "Type": "dos"
+  }
+ },
+ "/org/freedesktop/UDisks2/block_devices/sdc1": {
+  "org.freedesktop.UDisks2.Block": {
+   "Configuration": [],
+   "CryptoBackingDevice": "/",
+   "Device": "/dev/sdc1",
+   "DeviceNumber": 2081,
+   "Drive": "/org/freedesktop/UDisks2/drives/SanDisk_Ultra_4C530001230101119174",
+   "HintAuto": true,
+   "HintIconName": "",
+   "HintIgnore": false,
+   "HintName": "",
+   "HintPartitionable": true,
+   "HintSymbolicIconName": "",
+   "HintSystem": false,
+   "Id": "",
+   "IdLabel": "STICK",
+   "IdType": "vfat",
+   "IdUUID": "5E6F-7A8B",
+   "IdUsage": "filesystem",
+   "IdVersion": "FAT32",
+   "MDRaid": "/",
+   "MDRaidMember": "/",
+   "PreferredDevice": "/dev/sdc1",
+   "ReadOnly": false,
+   "Size": 15372124160,
+   "Symlinks": [],
+   "UserspaceMountOptions": []
+  },
+  "org.freedesktop.UDisks2.Filesystem": {
+   "MountPoints": [],
+   "Size": 0
+  },
+  "org.freedesktop.UDisks2.Partition": {
+   "Flags": 0,
+   "IsContained": false,
+   "IsContainer": false,
+   "Name": "",
+   "Number": 1,
+   "Offset": 4194304,
+   "Size": 15372124160,
+   "Table": "/org/freedesktop/UDisks2/block_devices/sdc",
+   "Type": "0x0c",
+   "UUID": ""
+  }
+ },
+ "/org/freedesktop/UDisks2/block_devices/sdd": {
+  "org.freedesktop.UDisks2.Block": {
+   "Configuration": [],
+   "CryptoBackingDevice": "/",
+   "Device": "/dev/sdd",
+   "DeviceNumber": 2096,
+   "Drive": "/org/freedesktop/UDisks2/drives/Samsung_Portable_SSD_T7_S5SXNG0R000000X",
+   "HintAuto": true,
+   "HintIconName": "",
+   "HintIgnore": false,
+   "HintName": "",
+   "HintPartitionable": true,
+   "HintSymbolicIconName": "",
+   "HintSystem": false,
+   "Id": "",
+   "IdLabel": "",
+   "IdType": "",
+   "IdUUID": "",
+   "IdUsage": "",
+   "IdVersion": "",
+   "MDRaid": "/",
+   "MDRaidMember": "/",
+   "PreferredDevice": "/dev/sdd",
+   "ReadOnly": false,
+   "Size": 1000204886016,
+   "Symlinks": [],
+   "UserspaceMountOptions": []
+  },
+  "org.freedesktop.UDisks2.PartitionTable": {
+   "Partitions": [
+    "/org/freedesktop/UDisks2/block_devices/sdd1"
+   ],
+   "Type": "gpt"
+  }
+ },
+ "/org/freedesktop/UDisks2/block_devices/sdd1": {
+  "org.freedesktop.UDisks2.Block": {
+   "Configuration": [],
+   "CryptoBackingDevice": "/",
+   "Device": "/dev/sdd1",
+   "DeviceNumber": 2097,
+   "Drive": "/org/freedesktop/UDisks2/drives/Samsung_Portable_SSD_T7_S5SXNG0R000000X",
+   "HintAuto": true,
+   "HintIconName": "",
+   "HintIgnore": false,
+   "HintName": "",
+   "HintPartitionable": true,
+   "HintSymbolicIconName": "",
+   "HintSystem": false,
+   "Id": "",
+   "IdLabel": "home",
+   "IdType": "ext4",
+   "IdUUID": "aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee",
+   "IdUsage": "filesystem",
+   "IdVersion": "1.0",
+   "MDRaid": "/",
+   "MDRaidMember": "/",
+   "PreferredDevice": "/dev/sdd1",
+   "ReadOnly": false,
+   "Size": 1000202788864,
+   "Symlinks": [],
+   "UserspaceMountOptions": []
+  },
+  "org.freedesktop.UDisks2.Filesystem": {
+   "MountPoints": [
+    "/home"
+   ],
+   "Size": 1000202784768
+  },
+  "org.freedesktop.UDisks2.Partition": {
+   "Flags": 0,
+   "IsContained": false,
+   "IsContainer": false,
+   "Name": "",
+   "Number": 1,
+   "Offset": 1048576,
+   "Size": 1000202788864,
+   "Table": "/org/freedesktop/UDisks2/block_devices/sdd",
+   "Type": "0fc63daf-8483-4772-8e79-3d69d8477de4",
+   "UUID": ""
+  }
+ },
+ "/org/freedesktop/UDisks2/block_devices/sde": {
+  "org.freedesktop.UDisks2.Block": {
+   "Configuration": [],
+   "CryptoBackingDevice": "/",
+   "Device": "/dev/sde",
+   "DeviceNumber": 2112,
+   "Drive": "/org/freedesktop/UDisks2/drives/Generic_STORAGE_DEVICE_000000001536_0_0",
+   "HintAuto": true,
+   "HintIconName": "",
+   "HintIgnore": false,
+   "HintName": "",
+   "HintPartitionable": true,
+   "HintSymbolicIconName": "",
+   "HintSystem": false,
+   "Id": "",
+   "IdLabel": "",
+   "IdType": "",
+   "IdUUID": "",
+   "IdUsage": "",
+   "IdVersion": "",
+   "MDRaid": "/",
+   "MDRaidMember": "/",
+   "PreferredDevice": "/dev/sde",
+   "ReadOnly": false,
+   "Size": 0,
+   "Symlinks": [],
+   "UserspaceMountOptions": []
+  }
+ },
+ "/org/freedesktop/UDisks2/drives/Example_NVMe_SSD_512GB_FAKE0SYS0001": {
+  "org.freedesktop.UDisks2.Drive": {
+   "CanPowerOff": false,
+   "Configuration": {},
+   "ConnectionBus": "",
+   "Ejectable": false,
+   "Id": "",
+   "Media": "",
+   "MediaAvailable": true,
+   "MediaChangeDetected": true,
+   "MediaCompatibility": [],
+   "MediaRemovable": false,
+   "Model": "Example NVMe SSD 512GB",
+   "Optical": false,
+   "OpticalBlank": false,
+   "OpticalNumAudioTracks": 0,
+   "OpticalNumDataTracks": 0,
+   "OpticalNumSessions": 0,
+   "OpticalNumTracks": 0,
+   "Removable": false,
+   "Revision": "",
+   "RotationRate": 0,
+   "Seat": "seat0",
+   "Serial": "FAKE0SYS0001",
+   "SiblingId": "",
+   "Size": 512110190592,
+   "SortKey": "00coldplug/00fixed/nvme0n1",
+   "TimeDetected": 1796328048168709,
+   "TimeMediaDetected": 1796328048168709,
+   "Vendor": "",
+   "WWN": ""
+  }
+ },
+ "/org/freedesktop/UDisks2/drives/Generic_STORAGE_DEVICE_000000001536_0_0": {
+  "org.freedesktop.UDisks2.Drive": {
+   "CanPowerOff": true,
+   "Configuration": {},
+   "ConnectionBus": "usb",
+   "Ejectable": true,
+   "Id": "",
+   "Media": "",
+   "MediaAvailable": false,
+   "MediaChangeDetected": true,
+   "MediaCompatibility": [
+    "flash_cf"
+   ],
+   "MediaRemovable": true,
+   "Model": "STORAGE DEVICE",
+   "Optical": false,
+   "OpticalBlank": false,
+   "OpticalNumAudioTracks": 0,
+   "OpticalNumDataTracks": 0,
+   "OpticalNumSessions": 0,
+   "OpticalNumTracks": 0,
+   "Removable": true,
+   "Revision": "1536",
+   "RotationRate": -1,
+   "Seat": "seat0",
+   "Serial": "000000001536-0:0",
+   "SiblingId": "/sys/devices/pci0000:00/0000:00:14.0/usb2/2-1/2-1:1.0",
+   "Size": 0,
+   "SortKey": "01hotplug/1796330000000001",
+   "TimeDetected": 1796328048168709,
+   "TimeMediaDetected": 1796328048168709,
+   "Vendor": "Generic",
+   "WWN": ""
+  }
+ },
+ "/org/freedesktop/UDisks2/drives/Generic_STORAGE_DEVICE_000000001536_0_1": {
+  "org.freedesktop.UDisks2.Drive": {
+   "CanPowerOff": true,
+   "Configuration": {},
+   "ConnectionBus": "usb",
+   "Ejectable": true,
+   "Id": "",
+   "Media": "flash_sd",
+   "MediaAvailable": true,
+   "MediaChangeDetected": true,
+   "MediaCompatibility": [
+    "flash_cf",
+    "flash_ms",
+    "flash_sd",
+    "flash_sm"
+   ],
+   "MediaRemovable": true,
+   "Model": "STORAGE DEVICE",
+   "Optical": false,
+   "OpticalBlank": false,
+   "OpticalNumAudioTracks": 0,
+   "OpticalNumDataTracks": 0,
+   "OpticalNumSessions": 0,
+   "OpticalNumTracks": 0,
+   "Removable": true,
+   "Revision": "1536",
+   "RotationRate": -1,
+   "Seat": "seat0",
+   "Serial": "000000001536-0:1",
+   "SiblingId": "/sys/devices/pci0000:00/0000:00:14.0/usb2/2-1/2-1:1.0",
+   "Size": 63864569856,
+   "SortKey": "01hotplug/1796330000000000",
+   "TimeDetected": 1796328048168709,
+   "TimeMediaDetected": 1796328048168709,
+   "Vendor": "Generic",
+   "WWN": ""
+  }
+ },
+ "/org/freedesktop/UDisks2/drives/Samsung_Portable_SSD_T7_S5SXNG0R000000X": {
+  "org.freedesktop.UDisks2.Drive": {
+   "CanPowerOff": true,
+   "Configuration": {},
+   "ConnectionBus": "usb",
+   "Ejectable": false,
+   "Id": "",
+   "Media": "",
+   "MediaAvailable": true,
+   "MediaChangeDetected": true,
+   "MediaCompatibility": [],
+   "MediaRemovable": false,
+   "Model": "Portable SSD T7",
+   "Optical": false,
+   "OpticalBlank": false,
+   "OpticalNumAudioTracks": 0,
+   "OpticalNumDataTracks": 0,
+   "OpticalNumSessions": 0,
+   "OpticalNumTracks": 0,
+   "Removable": true,
+   "Revision": "",
+   "RotationRate": 0,
+   "Seat": "seat0",
+   "Serial": "S5SXNG0R000000X",
+   "SiblingId": "",
+   "Size": 1000204886016,
+   "SortKey": "01hotplug/1796332000000000",
+   "TimeDetected": 1796328048168709,
+   "TimeMediaDetected": 1796328048168709,
+   "Vendor": "Samsung",
+   "WWN": ""
+  }
+ },
+ "/org/freedesktop/UDisks2/drives/SanDisk_Ultra_4C530001230101119174": {
+  "org.freedesktop.UDisks2.Drive": {
+   "CanPowerOff": true,
+   "Configuration": {},
+   "ConnectionBus": "usb",
+   "Ejectable": false,
+   "Id": "",
+   "Media": "thumb",
+   "MediaAvailable": true,
+   "MediaChangeDetected": true,
+   "MediaCompatibility": [
+    "thumb"
+   ],
+   "MediaRemovable": false,
+   "Model": "Ultra",
+   "Optical": false,
+   "OpticalBlank": false,
+   "OpticalNumAudioTracks": 0,
+   "OpticalNumDataTracks": 0,
+   "OpticalNumSessions": 0,
+   "OpticalNumTracks": 0,
+   "Removable": true,
+   "Revision": "1.00",
+   "RotationRate": -1,
+   "Seat": "seat0",
+   "Serial": "4C530001230101119174",
+   "SiblingId": "",
+   "Size": 15376318464,
+   "SortKey": "01hotplug/1796331000000000",
+   "TimeDetected": 1796328048168709,
+   "TimeMediaDetected": 1796328048168709,
+   "Vendor": "SanDisk",
+   "WWN": ""
+  }
+ }
+}

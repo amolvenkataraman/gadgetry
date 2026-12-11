@@ -1,0 +1,211 @@
+{
+ "id": "google",
+ "name": "Google apps (conservative)",
+ "vendor": "google",
+ "description": "Preinstalled Google apps beyond Play services. Play services, Play Store, WebView and the Google framework are never touched.",
+ "packages": [
+  {
+   "package": "com.google.android.apps.tachyon",
+   "label": "Google Meet (Duo)",
+   "action": "uninstall",
+   "risk": "safe",
+   "note": "video calls"
+  },
+  {
+   "package": "com.google.android.videos",
+   "label": "Google TV",
+   "action": "uninstall",
+   "risk": "safe",
+   "note": "movie store"
+  },
+  {
+   "package": "com.google.android.apps.youtube.music",
+   "label": "YouTube Music",
+   "action": "uninstall",
+   "risk": "safe",
+   "note": "music streaming"
+  },
+  {
+   "package": "com.google.android.youtube",
+   "label": "YouTube",
+   "action": "uninstall",
+   "risk": "caution",
+   "note": "keep if you watch YouTube in the app"
+  },
+  {
+   "package": "com.google.android.apps.magazines",
+   "label": "Google News",
+   "action": "uninstall",
+   "risk": "safe",
+   "note": "news reader"
+  },
+  {
+   "package": "com.google.android.apps.podcasts",
+   "label": "Google Podcasts",
+   "action": "uninstall",
+   "risk": "safe",
+   "note": "discontinued podcasts app"
+  },
+  {
+   "package": "com.google.android.apps.books",
+   "label": "Play Books",
+   "action": "uninstall",
+   "risk": "safe",
+   "note": "ebook reader"
+  },
+  {
+   "package": "com.google.android.apps.subscriptions.red",
+   "label": "Google One",
+   "action": "uninstall",
+   "risk": "safe",
+   "note": "storage subscription app"
+  },
+  {
+   "package": "com.google.android.feedback",
+   "label": "Market feedback agent",
+   "action": "uninstall",
+   "risk": "safe",
+   "note": "crash-report feedback to Play"
+  },
+  {
+   "package": "com.google.android.printservice.recommendation",
+   "label": "Print service recommender",
+   "action": "uninstall",
+   "risk": "safe",
+   "note": "suggests print plugins"
+  },
+  {
+   "package": "com.google.android.apps.googleassistant",
+   "label": "Assistant shortcut",
+   "action": "uninstall",
+   "risk": "safe",
+   "note": "Assistant launcher shortcut"
+  },
+  {
+   "package": "com.google.android.gms.location.history",
+   "label": "Location history",
+   "action": "uninstall",
+   "risk": "safe",
+   "note": "Timeline (moved on-device)"
+  },
+  {
+   "package": "com.google.android.apps.wellbeing",
+   "label": "Digital Wellbeing",
+   "action": "uninstall",
+   "risk": "caution",
+   "note": "screen time, bedtime mode, focus mode"
+  },
+  {
+   "package": "com.google.android.apps.docs",
+   "label": "Google Drive",
+   "action": "uninstall",
+   "risk": "caution",
+   "note": "keep if you use Drive"
+  },
+  {
+   "package": "com.google.android.apps.photos",
+   "label": "Google Photos",
+   "action": "uninstall",
+   "risk": "caution",
+   "note": "keep if it's your gallery/backup"
+  },
+  {
+   "package": "com.google.android.apps.maps",
+   "label": "Google Maps",
+   "action": "uninstall",
+   "risk": "caution",
+   "note": "other apps open maps links in it"
+  },
+  {
+   "package": "com.google.android.gm",
+   "label": "Gmail",
+   "action": "uninstall",
+   "risk": "caution",
+   "note": "keep if it's your mail app"
+  },
+  {
+   "package": "com.google.android.projection.gearhead",
+   "label": "Android Auto",
+   "action": "uninstall",
+   "risk": "caution",
+   "note": "needed for Android Auto in cars"
+  },
+  {
+   "package": "com.google.android.apps.chromecast.app",
+   "label": "Google Home",
+   "action": "uninstall",
+   "risk": "caution",
+   "note": "needed to set up Chromecast/Nest"
+  },
+  {
+   "package": "com.google.ar.core",
+   "label": "Google Play Services for AR",
+   "action": "uninstall",
+   "risk": "caution",
+   "note": "AR features in camera, Maps Live View"
+  },
+  {
+   "package": "com.google.android.apps.turbo",
+   "label": "Device Health Services",
+   "action": "uninstall",
+   "risk": "caution",
+   "note": "adaptive battery estimates"
+  },
+  {
+   "package": "com.google.android.apps.nbu.files",
+   "label": "Files by Google",
+   "action": "uninstall",
+   "risk": "caution",
+   "note": "keep if it's your file manager"
+  },
+  {
+   "package": "com.google.android.gms.supervision",
+   "label": "Family Link supervision",
+   "action": "uninstall",
+   "risk": "caution",
+   "note": "needed if the phone is supervised"
+  },
+  {
+   "package": "com.google.android.marvin.talkback",
+   "label": "TalkBack / Android Accessibility Suite",
+   "action": "uninstall",
+   "risk": "caution",
+   "note": "screen reader; Select to Speak"
+  },
+  {
+   "package": "com.google.android.partnersetup",
+   "label": "Google Partner Setup",
+   "action": "uninstall",
+   "risk": "caution",
+   "note": "partner app setup; usually harmless"
+  },
+  {
+   "package": "com.google.android.apps.restore",
+   "label": "Data restore tool",
+   "action": "uninstall",
+   "risk": "risky",
+   "note": "needed when restoring a Google backup at setup"
+  },
+  {
+   "package": "com.google.android.googlequicksearchbox",
+   "label": "Google app",
+   "action": "uninstall",
+   "risk": "risky",
+   "note": "search widget, Assistant, Discover; Pixel Launcher needs it"
+  },
+  {
+   "package": "com.android.chrome",
+   "label": "Chrome",
+   "action": "uninstall",
+   "risk": "risky",
+   "note": "on Android 7-9 Chrome can be the WebView provider"
+  },
+  {
+   "package": "com.google.android.tts",
+   "label": "Speech Services by Google",
+   "action": "uninstall",
+   "risk": "risky",
+   "note": "text-to-speech for navigation and accessibility"
+  }
+ ]
+}

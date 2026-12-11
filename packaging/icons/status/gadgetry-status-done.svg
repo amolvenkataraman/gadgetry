@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 22 22">
+ <!-- Gadgetry status: done (safe to unplug) -->
+ <circle cx="11" cy="11" r="9.5" fill="#2ec27e"/>
+ <path d="M6.5 11.3l3 3 6-6.3" fill="none" stroke="#fff" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

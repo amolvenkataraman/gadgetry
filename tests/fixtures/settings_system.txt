@@ -1,0 +1,3 @@
+screen_off_timeout=30000
+font_scale=1.0
+show_touches=0

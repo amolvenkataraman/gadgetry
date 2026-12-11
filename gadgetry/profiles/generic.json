@@ -1,0 +1,197 @@
+{
+ "id": "generic",
+ "name": "Generic AOSP / carrier / partner",
+ "vendor": "",
+ "description": "AOSP extras and the partner/carrier preinstalls found on many brands.",
+ "packages": [
+  {
+   "package": "com.android.egg",
+   "label": "Android easter egg",
+   "action": "uninstall",
+   "risk": "safe",
+   "note": "version easter egg"
+  },
+  {
+   "package": "com.android.dreams.basic",
+   "label": "Basic daydreams",
+   "action": "uninstall",
+   "risk": "safe",
+   "note": "screen saver"
+  },
+  {
+   "package": "com.android.dreams.phototable",
+   "label": "Photo screensavers",
+   "action": "uninstall",
+   "risk": "safe",
+   "note": "screen saver"
+  },
+  {
+   "package": "com.android.bips",
+   "label": "Default print service",
+   "action": "uninstall",
+   "risk": "safe",
+   "note": "Mopria-style printing"
+  },
+  {
+   "package": "com.android.bookmarkprovider",
+   "label": "Bookmark provider",
+   "action": "uninstall",
+   "risk": "safe",
+   "note": "legacy browser bookmarks"
+  },
+  {
+   "package": "com.android.providers.partnerbookmarks",
+   "label": "Partner bookmarks",
+   "action": "uninstall",
+   "risk": "safe",
+   "note": "carrier bookmarks"
+  },
+  {
+   "package": "com.android.wallpaper.livepicker",
+   "label": "Live wallpaper picker",
+   "action": "uninstall",
+   "risk": "caution",
+   "note": "needed to choose live wallpapers"
+  },
+  {
+   "package": "com.android.printspooler",
+   "label": "Print spooler",
+   "action": "uninstall",
+   "risk": "caution",
+   "note": "needed for any printing"
+  },
+  {
+   "package": "com.android.stk",
+   "label": "SIM toolkit",
+   "action": "uninstall",
+   "risk": "caution",
+   "note": "some carriers' SIM menus need it"
+  },
+  {
+   "package": "com.android.hotwordenrollment.okgoogle",
+   "label": "OK Google enrollment",
+   "action": "uninstall",
+   "risk": "safe",
+   "note": "voice match enrollment"
+  },
+  {
+   "package": "com.android.hotwordenrollment.xgoogle",
+   "label": "Hey Google enrollment",
+   "action": "uninstall",
+   "risk": "safe",
+   "note": "voice match enrollment"
+  },
+  {
+   "package": "com.facebook.appmanager",
+   "label": "Facebook App Manager",
+   "action": "uninstall",
+   "risk": "safe",
+   "note": "preinstalled Facebook updater"
+  },
+  {
+   "package": "com.facebook.services",
+   "label": "Facebook Services",
+   "action": "uninstall",
+   "risk": "safe",
+   "note": "preinstalled Facebook services"
+  },
+  {
+   "package": "com.facebook.system",
+   "label": "Facebook App Installer",
+   "action": "uninstall",
+   "risk": "safe",
+   "note": "preinstalled Facebook installer"
+  },
+  {
+   "package": "com.facebook.katana",
+   "label": "Facebook",
+   "action": "uninstall",
+   "risk": "caution",
+   "note": "preinstalled Facebook app; keep if you use it"
+  },
+  {
+   "package": "com.netflix.partner.activation",
+   "label": "Netflix activation",
+   "action": "uninstall",
+   "risk": "safe",
+   "note": "partner activation stub"
+  },
+  {
+   "package": "com.netflix.mediaclient",
+   "label": "Netflix",
+   "action": "uninstall",
+   "risk": "caution",
+   "note": "keep if you use it"
+  },
+  {
+   "package": "com.amazon.appmanager",
+   "label": "Amazon app manager",
+   "action": "uninstall",
+   "risk": "safe",
+   "note": "preinstalled Amazon installer"
+  },
+  {
+   "package": "com.amazon.mShop.android.shopping",
+   "label": "Amazon Shopping",
+   "action": "uninstall",
+   "risk": "caution",
+   "note": "keep if you use it"
+  },
+  {
+   "package": "com.linkedin.android",
+   "label": "LinkedIn",
+   "action": "uninstall",
+   "risk": "caution",
+   "note": "preinstalled LinkedIn"
+  },
+  {
+   "package": "com.ironsource.appcloud.oobe",
+   "label": "AppCloud (ironSource)",
+   "action": "uninstall",
+   "risk": "safe",
+   "note": "carrier app-suggestion installer"
+  },
+  {
+   "package": "com.aura.oobe.samsung",
+   "label": "AppCloud (Aura) Samsung",
+   "action": "uninstall",
+   "risk": "safe",
+   "note": "carrier app-suggestion installer"
+  },
+  {
+   "package": "com.facebook.aura",
+   "label": "Aura (Facebook)",
+   "action": "uninstall",
+   "risk": "safe",
+   "note": "carrier app-suggestion installer"
+  },
+  {
+   "package": "com.dti.samsung",
+   "label": "Digital Turbine (Samsung)",
+   "action": "uninstall",
+   "risk": "safe",
+   "note": "carrier app-push installer"
+  },
+  {
+   "package": "com.digitalturbine.ignite",
+   "label": "Digital Turbine Ignite",
+   "action": "uninstall",
+   "risk": "safe",
+   "note": "carrier app-push installer"
+  },
+  {
+   "package": "com.LogiaGroup.LogiaDeck",
+   "label": "LogiaDeck",
+   "action": "uninstall",
+   "risk": "safe",
+   "note": "carrier app-push installer"
+  },
+  {
+   "package": "com.mygalaxy.service",
+   "label": "My Galaxy",
+   "action": "uninstall",
+   "risk": "safe",
+   "note": "Samsung India content app"
+  }
+ ]
+}

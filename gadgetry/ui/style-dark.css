@@ -1,0 +1,8 @@
+/* Loaded on top of style.css when the theme is dark: brighter semantic colours and accent text for contrast. */
+@define-color pk_ok #57d28d;
+@define-color pk_warn #e8b23a;
+@define-color pk_bad #ff7b72;
+@define-color pk_accent_fg mix(@theme_selected_bg_color, @theme_fg_color, 0.62);
+@define-color pk_info_bg alpha(@theme_selected_bg_color, 0.38);
+/* white text on the brighter red above is hard to read: the error toast keeps the darker red */
+.pk-toast.err { background-color: #c01c28; color: #ffffff; }

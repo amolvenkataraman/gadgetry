@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Gadgetry app icon (original artwork for this project): a rounded tile holding an SD card, a phone and a camera
+     lens. Same palette as before (GNOME blues and slate greys). 128x128 grid. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <defs>
+    <linearGradient id="tile" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#62a0ea"/>
+      <stop offset="1" stop-color="#2f6fdf"/>
+    </linearGradient>
+    <linearGradient id="body" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#5e5c64"/>
+      <stop offset="1" stop-color="#3d3846"/>
+    </linearGradient>
+    <radialGradient id="glass" cx="0.38" cy="0.35" r="0.75">
+      <stop offset="0" stop-color="#62a0ea"/>
+      <stop offset="0.55" stop-color="#1c4f9c"/>
+      <stop offset="1" stop-color="#241f31"/>
+    </radialGradient>
+  </defs>
+  <!-- tile: darker base offset down for depth, then the face -->
+  <rect x="8" y="13" width="112" height="107" rx="26" fill="#1a5fb4"/>
+  <rect x="8" y="8" width="112" height="107" rx="26" fill="url(#tile)"/>
+  <!-- SD card, tilted, behind the phone -->
+  <g transform="rotate(-14 38 60)">
+    <path d="M22 30 H44 L54 40 V86 A4 4 0 0 1 50 90 H26 A4 4 0 0 1 22 86 V34 A4 4 0 0 1 26 30 Z" fill="#241f31"
+          opacity="0.25" transform="translate(0 3)"/>
+    <path d="M22 30 H44 L54 40 V86 A4 4 0 0 1 50 90 H26 A4 4 0 0 1 22 86 V34 A4 4 0 0 1 26 30 Z" fill="#f6f5f4"/>
+    <rect x="27" y="34" width="3.5" height="10" rx="1.2" fill="#9a9996"/>
+    <rect x="33" y="34" width="3.5" height="10" rx="1.2" fill="#9a9996"/>
+    <rect x="39" y="34" width="3.5" height="10" rx="1.2" fill="#9a9996"/>
+    <rect x="27" y="66" width="20" height="14" rx="2" fill="#26a269"/>
+  </g>
+  <!-- phone -->
+  <rect x="50" y="23" width="38" height="68" rx="9" fill="#241f31" opacity="0.3"/>
+  <rect x="50" y="20" width="38" height="68" rx="9" fill="url(#body)"/>
+  <rect x="54.5" y="28" width="29" height="52" rx="3.5" fill="#99c1f1"/>
+  <rect x="64" y="23" width="10" height="2.4" rx="1.2" fill="#241f31" opacity="0.8"/>
+  <!-- camera lens, in front -->
+  <circle cx="86" cy="85" r="27" fill="#f6f5f4"/>
+  <circle cx="86" cy="85" r="23" fill="#241f31"/>
+  <circle cx="86" cy="85" r="18.5" fill="#5e5c64"/>
+  <circle cx="86" cy="85" r="14" fill="url(#glass)"/>
+  <circle cx="80.5" cy="79.5" r="4.2" fill="#ffffff" opacity="0.75"/>
+  <circle cx="91" cy="90.5" r="1.8" fill="#ffffff" opacity="0.35"/>
+</svg>
