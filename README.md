@@ -129,6 +129,28 @@ each backup asks it for a fresh database export and then copies the whole `Gadge
 database, FIT and GPX files. To allow the export trigger, open Gadgetbridge and go to *Settings > Intent API >
 Allow database export*. Without that setting, Gadgetry copies Gadgetbridge's last automatic export.
 
+## WhatsApp
+
+WhatsApp has no way to export your whole account, and its backups only go to Google Drive, where nothing else can
+read them. But before uploading a backup, WhatsApp writes it to the phone's own storage, encrypted
+(`msgstore.db.crypt15`). Gadgetry uses that local copy:
+
+1. **Set up a 64-digit backup key, once.** In WhatsApp's end-to-end encrypted backup settings, choose a 64-digit
+   encryption key instead of a password, and save the key in a file on your computer (Gadgetry's phone page has a
+   "WhatsApp key file" setting). With a password, the password only unlocks the real key, which stays on WhatsApp's
+   servers. The 64-digit key decrypts the backup file directly.
+2. **During each backup**, Gadgetry opens WhatsApp on the phone and taps through *Settings > Chats > Chat backup >
+   Back up*, then waits until WhatsApp has written a fresh local backup (it checks the file every few seconds).
+3. **It copies the backup** to your computer with the rest of the phone's files, including WhatsApp's media folder,
+   then cancels the Google Drive upload (force-stopping and reopening WhatsApp if it won't cancel) and closes the
+   app.
+4. **It decrypts the backup** with your key into a plain `msgstore.db` (every chat and message, with the paths of
+   their media) and `wa.db` (contacts), under `exports/whatsapp/`. No root is needed.
+
+If the phone is locked, Gadgetry can't tap through WhatsApp, so it copies the most recent automatic backup instead.
+
+**A step-by-step guide to setting up the 64-digit key is coming soon.**
+
 ## Platforms
 
 Gadgetry is developed and used on Linux (Pop!_OS 22.04, GNOME). The Windows and macOS code paths follow each
